@@ -1,3 +1,6 @@
+// Dalykinė sritis - įterpimas į linked list pradžią.
+// Neapsaugant kritinės sekcijos pametami linked list node'ai.
+
 #include <assert.h>
 #include <stdio.h>
 #include <pthread.h>
