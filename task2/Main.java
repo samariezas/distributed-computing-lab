@@ -1,78 +1,115 @@
+/*
+ * Joris Pevcevičius, Informatika, 1 grupė
+ * Lygiagretieji Skaičiavimai, 2 užduotis
+ * 
+ * 0*. Barjeras - su duomenų apsikeitimu
+ * Objektas inicializuojamas "sąveikoje" dalyvaujančių gijų skaiciumi (N).
+ * Pagrindinė operacija -
+ *    int  waitBarier(int reikšmė).
+ * Kiekviena šį metodą iškvietusi giją laukia, kol kvietėjų skaičius taps lygus N.
+ * Tada visos N gijos "paleidžiamos" - metodas gražina asociatyvios operacijos (pvz. sumos)
+ * su visomis "reikšmėmis" rezultatą - o barjeras reinicializuojamas, t.y., paruošiamas
+ * sekančiam waitBarier() kvietiniui.
+ */
+
 public class Main {
     public static void main(String[] args) {
         System.out.println("Programa pradeda darba");
-        TestThread.pradeti();
+        try {
+			pradeti(6, 3);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+            System.exit(1);
+		}
         System.out.println("Programa baigia darba.");
+    }
+
+    private static void pradeti(int gijuSkaicius, int barjeroN) throws InterruptedException {
+        TestThread[] threads = new TestThread[gijuSkaicius];
+        Barrier bendras = new Barrier(barjeroN);
+        for (int i = 0; i < gijuSkaicius; i++) {
+            threads[i] = new TestThread(i+1, bendras);
+        }
+        for (int i = 0; i < gijuSkaicius; i++) {
+            threads[i].start();
+        }
+        for (int i = 0; i < gijuSkaicius; i++) {
+            threads[i].join();
+        }
     }
 }
 
 class TestThread extends Thread {
     Barrier bendras;
+    int idx;
 
-    public TestThread(Barrier bendras) {
+    public TestThread(int idx, Barrier bendras) {
+        this.idx = idx;
         this.bendras = bendras;
     }
 
     public void run() {
-        System.out.println("Gija " + this + " paleista");
-        for (int i = 0; i < 5; i++) {
-            System.out.println("Gija " + this + ": pries ijungiant jungikli");
-            bendras.turnOn();
-            System.out.println("Gija " + this + ":      jungiklis ijungtas");
-            try {
-                Thread.sleep(10);
-            } catch (InterruptedException exc) {
-                System.out.println("Ivyko klaida " + exc);
-            }
-            System.out.println("Gija " + this + ":      pries isjungiant jungikli");
-            bendras.turnOff();
-            System.out.println("Gija " + this + ": jungiklis isjungtas");
-        }
-        System.out.println("Gija " + this + " baigia darba");
+        System.out.println("Gija " + idx + " paleista");
+        try {
+			threadMain();
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+            System.exit(1);
+		}
+        System.out.println("Gija " + idx + " baigia darba");
     }
 
-    public static void pradeti() {
-        Barrier bendras = new Barrier();
-        try {
-            Thread t1 = new TestThread(bendras);
-            Thread t2 = new TestThread(bendras);
-            t1.start();
-            t2.start();
-            t1.join();
-            t2.join();
-            System.out.println("main() baige darba.");
-        } catch (InterruptedException exc) {
-            System.out.println("Ivyko klaida " + exc);
+    private void threadMain() throws InterruptedException {
+        for (int i = 0; i < 5; i++) {
+            int laukiamSu = i + idx;
+            System.out.println("Gija " + idx + ": laukia barjero su " + laukiamSu);
+            int barjeroReiksme = bendras.waitBarrier(laukiamSu);
+            System.out.println("Gija " + idx + ": gavo " + barjeroReiksme + ", miega");
+            Thread.sleep(10);
         }
+        Thread.sleep(100);
     }
 }
 
 class Barrier {
-    boolean isOn = false;
+    int n;
+    int currentCount = 0;
+    int sum = 0;
+    boolean cleanup = false;
 
-    synchronized void turnOn() {
-        while (isOn) {
-            try {
-                wait();
-            } catch (InterruptedException exc) {
-                System.out.println("Nutrauktas gijos darbas: " + exc);
-                System.exit(4);
-            }
-        }
-        isOn = true;
-        notifyAll();
+    public Barrier(int n) {
+        this.n = n;
     }
 
-    synchronized void turnOff() {
-        while (!isOn) {
-            try {
-                wait();
-            } catch (InterruptedException exc) {
-                System.out.println("Nutrauktas gijos darbas: " + exc);
-                System.exit(4);
-            }
+    synchronized int waitBarrier(int reiksme) throws InterruptedException {
+        while (cleanup) {
+            wait();
         }
-        isOn = false;
-        notifyAll();
+        sum += reiksme;
+        currentCount++;
+        if (currentCount < n) {
+            // pirmas n-1 gijų užmigdome
+            wait();
+        } else {
+            // paskutinė n-toji gija užmigdo ateinančius waitBarrier kvietimus
+            // iki kol reinicializacija bus baigta ir pažadina pirmas n-1 gijas
+            cleanup = true;
+            notifyAll();
+        }
+        // darome lokalią sumos kopiją kiekvienoje gijoje
+        int retval = sum;
+        currentCount--;
+        if (currentCount > 0) {
+            // laukiama iki kol visos gijos pasidarys lokalią sumos kopiją
+            wait();
+        } else {
+            // paskutinė gija pasidarė kopiją - paleidžiame visas gijas ir "atšaldome"
+            // naujus waitBarrier kvietimus 
+            sum = 0;
+            cleanup = false;
+            notifyAll();
+        }
+        // grąžiname kopiją
+        return retval;
     }
 }
