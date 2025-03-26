@@ -16,7 +16,7 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("Programa pradeda darba");
         try {
-			pradeti(6, 3);
+			pradeti(4);
 		} catch (InterruptedException e) {
 			e.printStackTrace();
             System.exit(1);
@@ -24,11 +24,11 @@ public class Main {
         System.out.println("Programa baigia darba.");
     }
 
-    private static void pradeti(int gijuSkaicius, int barjeroN) throws InterruptedException {
+    private static void pradeti(int gijuSkaicius) throws InterruptedException {
         TestThread[] threads = new TestThread[gijuSkaicius];
-        Barrier bendras = new Barrier(barjeroN);
+        Barrier bendras = new Barrier(gijuSkaicius);
         for (int i = 0; i < gijuSkaicius; i++) {
-            threads[i] = new TestThread(i+1, bendras);
+            threads[i] = new TestThread(i+1, gijuSkaicius, bendras);
         }
         for (int i = 0; i < gijuSkaicius; i++) {
             threads[i].start();
@@ -42,9 +42,11 @@ public class Main {
 class TestThread extends Thread {
     Barrier bendras;
     int idx;
+    int threadCnt;
 
-    public TestThread(int idx, Barrier bendras) {
+    public TestThread(int idx, int threadCnt, Barrier bendras) {
         this.idx = idx;
+        this.threadCnt = threadCnt;
         this.bendras = bendras;
     }
 
@@ -60,14 +62,15 @@ class TestThread extends Thread {
     }
 
     private void threadMain() throws InterruptedException {
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < 25; i++) {
             int laukiamSu = i + idx;
-            System.out.println("Gija " + idx + ": laukia barjero su " + laukiamSu);
+            int tiketasiReiksme = i*threadCnt + threadCnt*(threadCnt+1)/2;
             int barjeroReiksme = bendras.waitBarrier(laukiamSu);
-            System.out.println("Gija " + idx + ": gavo " + barjeroReiksme + ", miega");
-            Thread.sleep(10);
+            if (barjeroReiksme != tiketasiReiksme) {
+                System.out.println("Gija " + idx + ": gavo neteisingą reikšmę (tikėtasi " + tiketasiReiksme + ", gauta " + barjeroReiksme + ")");
+                System.exit(1);
+            }
         }
-        Thread.sleep(100);
     }
 }
 
@@ -81,7 +84,7 @@ class Barrier {
         this.n = n;
     }
 
-    synchronized int waitBarrier(int reiksme) throws InterruptedException {
+    int waitBarrier(int reiksme) throws InterruptedException {
         while (cleanup) {
             wait();
         }
