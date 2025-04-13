@@ -1,11 +1,25 @@
 #include <cassert>
+#include <cstring>
 #include <iomanip>
 #include <iostream>
 #include <memory>
 #include <string>
 #include <vector>
 #include <random>
+#include <array>
 #include <omp.h>
+
+char *rotate(int *argc, char ***argv, const char *msg) {
+    if (*argc == 0) {
+        if (msg) std::cerr << msg << std::endl;
+        else std::cerr << "Missing argument" << std::endl;
+        std::exit(1);
+    }
+    char *retval = **argv;
+    (*argc)--;
+    (*argv)++;
+    return retval;
+}
 
 struct execution_result {
     size_t length;
@@ -52,9 +66,8 @@ class ParallelLcsSolver : public LcsSolver {
 private:
     size_t thread_count;
     size_t batch_size;
-public:
-    ParallelLcsSolver(size_t thread_count, size_t batch_size) : thread_count(thread_count), batch_size(batch_size) { }
-    virtual execution_result solve(const std::string &s1, const std::string &s2) override {
+
+    execution_result _solve(const std::string &s1, const std::string &s2) {
         double start, end;
         size_t m = s1.size();
         size_t n = s2.size();
@@ -71,9 +84,7 @@ public:
             size_t y_pos = std::max((ssize_t)diag_idx - (ssize_t)m + 1, (ssize_t)1);
             size_t diag_size = std::min(x_pos, n - y_pos + 1);
 
-            // dp3[0] = 0;
             #pragma omp parallel for schedule(static, this->batch_size) num_threads(this->thread_count)
-            // #pragma omp parallel for num_threads(this->thread_count)
             for (size_t diag_offset = 0; diag_offset < diag_size; diag_offset++) {
                 size_t x = x_pos - diag_offset;
                 size_t y = y_pos + diag_offset;
@@ -94,6 +105,15 @@ public:
         end = omp_get_wtime();
         return execution_result(dp2[m], end - start);
     }
+public:
+    ParallelLcsSolver(size_t thread_count, size_t batch_size) : thread_count(thread_count), batch_size(batch_size) { }
+    execution_result solve(const std::string &s1, const std::string &s2) override {
+        if (s1.size() > s2.size()) {
+            return _solve(s1, s2);
+        } else {
+            return _solve(s2, s1);
+        }
+    }
 };
 
 template <class Generator>
@@ -107,26 +127,37 @@ std::string generate_string(Generator &rng, size_t unique_char_count, size_t len
     return result;
 }
 
-int main() {
+size_t safe_stoul(const char *str) {
+    size_t len = std::strlen(str);
+    size_t len_parsed = 0;
+    size_t retval = std::stoul(str, &len_parsed);
+    if (len_parsed == 0 || len_parsed != len) {
+        std::cerr << "Could not parse integer from '" << str << "'\n";
+        exit(1);
+    }
+    return retval;
+}
+
+int main(int argc, char **argv) {
+    rotate(&argc, &argv, NULL);
     const size_t SEED = 1234;
-    const size_t UNIQUE_CHAR_COUNT = 6;
-    const size_t STRING_LENGTH = 20000;
+    const size_t UNIQUE_CHAR_COUNT = 8;
+
+    const size_t string_length = safe_stoul(rotate(&argc, &argv, "Missing string length argument"));
+    const size_t thread_count = safe_stoul(rotate(&argc, &argv, "Missing thread count argument"));
+    const size_t batch_size = safe_stoul(rotate(&argc, &argv, "Missing batch size argument"));
 
     std::mt19937 rng(SEED);
-    std::uniform_int_distribution<size_t> size_dist(50000, 60000);
     std::unique_ptr<LcsSolver> solver1 = std::make_unique<SerialLcsSolver>();
-    std::unique_ptr<LcsSolver> solver2 = std::make_unique<ParallelLcsSolver>(8, 64);
-    while (true) {
-        size_t len1 = size_dist(rng);
-        size_t len2 = size_dist(rng);
-        std::string s1 = generate_string(rng, UNIQUE_CHAR_COUNT, len1);
-        std::string s2 = generate_string(rng, UNIQUE_CHAR_COUNT, len2);
-        if (s1.length() < s2.length()) std::swap(s1, s2);
+    std::unique_ptr<LcsSolver> solver2 = std::make_unique<ParallelLcsSolver>(thread_count, batch_size);
+    std::string s1 = generate_string(rng, UNIQUE_CHAR_COUNT, string_length);
+    std::string s2 = generate_string(rng, UNIQUE_CHAR_COUNT, string_length);
+    for (size_t i = 0; i < 5; i++) {
         auto result1 = solver1->solve(s1, s2);
         auto result2 = solver2->solve(s1, s2);
-        double speedup = result1.time / result2.time;
+        double speedup1 = result1.time / result2.time;
         std::cout <<
-            "S=" << std::setprecision(3) << std::fixed << speedup <<
+            "S1=" << std::setprecision(3) << std::fixed << speedup1 <<
             ' ' << std::setw(7) << s1.length() <<
             ' ' << std::setw(7) << s2.length() << 
             ' ' << std::setw(7) << result1.length << 
