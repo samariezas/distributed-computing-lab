@@ -32,6 +32,52 @@ struct execution_result {
 
 // #define DEBUG_MODE
 
+class ArenaHandle;
+class ArenaMemoryAllocator {
+private:
+    const size_t total_size;
+    size_t currently_allocated;
+    std::unique_ptr<uint8_t[]> memory;
+    bool active;
+
+public:
+    ArenaMemoryAllocator(size_t memory_size) : 
+        total_size(memory_size),
+        currently_allocated(0),
+        memory(std::make_unique<uint8_t[]>(memory_size)),
+        active(false) { }
+
+    void activate() {
+        assert(active == false);
+        active = true;
+    }
+
+    void deactivate() {
+        currently_allocated = 0;
+        assert(active == true);
+        active = false;
+    }
+
+    void *allocate(size_t count) {
+        void *return_pointer = memory.get() + currently_allocated;
+        assert(active);
+        currently_allocated += count;
+        assert(currently_allocated <= total_size);
+        return return_pointer;
+    }
+};
+
+class ArenaHandle {
+private:
+    ArenaMemoryAllocator &alloc;
+public:
+    ArenaHandle(ArenaMemoryAllocator &alloc) : alloc(alloc) { alloc.activate(); }
+    ~ArenaHandle() {
+        alloc.deactivate();
+    }
+    void *allocate(size_t count) { return alloc.allocate(count); }
+};
+
 #ifdef DEBUG_MODE
 enum class TracebackDirection {
     Unknown = 0,
@@ -89,6 +135,8 @@ protected:
         traceback_inner[idx] = dir;
     }
 #endif // DEBUG_MODE
+    ArenaMemoryAllocator &alloc;
+    LcsSolver(ArenaMemoryAllocator &alloc) : alloc(alloc) { }
 public:
 #ifdef DEBUG_MODE
     std::pair<std::vector<TracebackCharacter>, std::vector<TracebackCharacter>> get_traceback() {
@@ -146,13 +194,18 @@ public:
 class SerialLcsSolver : public LcsSolver {
 private:
 public:
-    SerialLcsSolver() = default;
+    SerialLcsSolver(ArenaMemoryAllocator &alloc) : LcsSolver(alloc) { }
     execution_result solve(const std::string &s1, const std::string &s2) override {
+        auto alloc_handle = ArenaHandle(alloc);
         size_t m = s1.size();
         size_t n = s2.size();
         SETUP_TRACEBACK(s1, s2);
 
-        std::vector<size_t> dp1(n + 1, 0), dp2(n + 1, 0);
+        // std::vector<size_t> dp1(n + 1, 0), dp2(n + 1, 0);
+        size_t *dp1 = (size_t*)alloc_handle.allocate(sizeof(size_t) * (n+1));
+        size_t *dp2 = (size_t*)alloc_handle.allocate(sizeof(size_t) * (n+1));
+
+        for (size_t i = 0; i < n+1; i++) dp1[i] = dp2[i] = 0;
 
         double start, end;
         start = omp_get_wtime();
@@ -184,8 +237,10 @@ private:
     size_t batch_size;
 
 public:
-    ParallelLcsSolver(size_t thread_count, size_t batch_size) : thread_count(thread_count), batch_size(batch_size) { }
+    ParallelLcsSolver(ArenaMemoryAllocator &alloc, size_t thread_count, size_t batch_size) :
+        LcsSolver(alloc), thread_count(thread_count), batch_size(batch_size) { }
     execution_result solve(const std::string &s1, const std::string &s2) override {
+        auto alloc_handle = ArenaHandle(alloc);
         const size_t m = s1.size();
         const size_t n = s2.size();
         SETUP_TRACEBACK(s1, s2);
@@ -202,7 +257,9 @@ public:
             ;
         const size_t dp_size = dim_size*(n+1);
         // const size_t dp_size = (n+1)*(m+1);
-        std::vector<size_t> dp(dp_size, 0);
+        // std::vector<size_t> dp(dp_size, 0);
+        size_t *dp = (size_t*)alloc_handle.allocate(sizeof(size_t) * dp_size);
+        for (size_t i = 0; i < dp_size; i++) dp[i] = 0;
         size_t dim_mask = dim_pow - 1;
         size_t final_block_thread_idx = (m_block_count - 1) % thread_count;
         size_t total_stripes = (m_block_count / thread_count) + (m_block_count % thread_count == 0 ? 0 : 1);
@@ -328,10 +385,12 @@ int main(int argc, char **argv) {
     const size_t string_length = safe_stoul(rotate(&argc, &argv, "Missing string length argument"));
     const size_t thread_count = safe_stoul(rotate(&argc, &argv, "Missing thread count argument"));
     const size_t batch_size = safe_stoul(rotate(&argc, &argv, "Missing batch size argument"));
+    const size_t expected_memory_usage = 1.5 * sizeof(size_t) * thread_count * batch_size * string_length;
+    ArenaMemoryAllocator alloc(expected_memory_usage);
 
     std::mt19937 rng(SEED);
-    std::unique_ptr<LcsSolver> solver1 = std::make_unique<SerialLcsSolver>();
-    std::unique_ptr<LcsSolver> solver2 = std::make_unique<ParallelLcsSolver>(thread_count, batch_size);
+    std::unique_ptr<LcsSolver> solver1 = std::make_unique<SerialLcsSolver>(alloc);
+    std::unique_ptr<LcsSolver> solver2 = std::make_unique<ParallelLcsSolver>(alloc, thread_count, batch_size);
     std::string s1 = generate_string(rng, UNIQUE_CHAR_COUNT, string_length);
     std::string s2 = generate_string(rng, UNIQUE_CHAR_COUNT, string_length);
     for (size_t i = 0; i < 5; i++) {
