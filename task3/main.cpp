@@ -289,22 +289,20 @@ public:
                         size_t j_start = block_j * batch_size + 1;
                         size_t j_end = std::min((block_j + 1) * batch_size, n);
                         for (size_t j = j_start; j <= j_end; j++) {
-                            size_t *dp_prev = &DP(i_start, j-1);
-                            size_t *dp_ptr = &DP(i_start, j);
-                            for (size_t i = i_start; i <= i_end; i++, dp_ptr++, dp_prev++) {
+                            for (size_t i = i_start; i <= i_end; i++) {
                                 if (i == 1 || j == 1) {
-                                    if (s1[i - 1] == s2[j - 1]) *dp_ptr = 1;
-                                    else *dp_ptr = 0;
+                                    if (s1[i - 1] == s2[j - 1]) DP(i, j) = 1;
+                                    else DP(i, j) = 0;
                                 } else if (s1[i - 1] == s2[j - 1]) {
-                                    *dp_ptr = *(dp_prev - 1) + 1;
+                                    DP(i, j) = DP(i-1, j-1) + 1;
                                     SET_TRACEBACK(i-1, j-1, TracebackDirection::Both);
                                 } else {
-                                    if (*(dp_ptr-1) > *dp_prev) {
+                                    if (DP(i-1, j) > DP(i, j-1)) {
                                         SET_TRACEBACK(i-1, j-1, TracebackDirection::First);
                                     } else {
                                         SET_TRACEBACK(i-1, j-1, TracebackDirection::Second);
                                     }
-                                    *dp_ptr = std::max(*(dp_ptr-1), *(dp_prev));
+                                    DP(i, j) = std::max(DP(i-1, j), DP(i, j-1));
                                 }
                             }
                         }
