@@ -205,10 +205,9 @@ public:
         size_t *dp1 = (size_t*)alloc_handle.allocate(sizeof(size_t) * (n+1));
         size_t *dp2 = (size_t*)alloc_handle.allocate(sizeof(size_t) * (n+1));
 
-        for (size_t i = 0; i < n+1; i++) dp1[i] = dp2[i] = 0;
-
         double start, end;
         start = omp_get_wtime();
+        for (size_t i = 0; i < n+1; i++) dp1[i] = dp2[i] = 0;
         for (size_t i = 1; i <= m; i++) {
             for (size_t j = 1; j <= n; j++) {
                 if (s1[i - 1] == s2[j - 1]) {
@@ -276,6 +275,8 @@ public:
 #define DP(I, J) (dp[(I-1) + ((J-1)&(dim_mask))*m])
 #pragma omp parallel num_threads(thread_count)
         {
+            #pragma omp for
+            for (size_t i = 0; i < dp_size; i++) dp[dp_size] = 0;
             size_t thread_idx = omp_get_thread_num();
             for (size_t it_idx = 0; it_idx < total_iterations; it_idx++) {
                 if (it_idx >= thread_idx) {
@@ -385,15 +386,19 @@ int main(int argc, char **argv) {
     const size_t string_length = safe_stoul(rotate(&argc, &argv, "Missing string length argument"));
     const size_t thread_count = safe_stoul(rotate(&argc, &argv, "Missing thread count argument"));
     const size_t batch_size = safe_stoul(rotate(&argc, &argv, "Missing batch size argument"));
-    const size_t expected_memory_usage = 1.5 * sizeof(size_t) * thread_count * batch_size * string_length;
+    const size_t expected_memory_usage = 2 * sizeof(size_t) * thread_count * batch_size * string_length;
     ArenaMemoryAllocator alloc(expected_memory_usage);
 
     std::mt19937 rng(SEED);
     std::unique_ptr<LcsSolver> solver1 = std::make_unique<SerialLcsSolver>(alloc);
     std::unique_ptr<LcsSolver> solver2 = std::make_unique<ParallelLcsSolver>(alloc, thread_count, batch_size);
-    std::string s1 = generate_string(rng, UNIQUE_CHAR_COUNT, string_length);
-    std::string s2 = generate_string(rng, UNIQUE_CHAR_COUNT, string_length);
+    std::vector<std::pair<std::string, std::string>> V;
     for (size_t i = 0; i < 5; i++) {
+        std::string s1 = generate_string(rng, UNIQUE_CHAR_COUNT, string_length);
+        std::string s2 = generate_string(rng, UNIQUE_CHAR_COUNT, string_length);
+        V.push_back({std::move(s1), std::move(s2)});
+    }
+    for (auto &[s1, s2] : V) {
         auto result1 = solver1->solve(s1, s2);
         auto result2 = solver2->solve(s1, s2);
         double speedup1 = result1.time / result2.time;
