@@ -30,7 +30,7 @@ struct execution_result {
     execution_result(size_t length, double time) : length(length), time(time) { }
 };
 
-#define DEBUG_MODE
+// #define DEBUG_MODE
 
 #ifdef DEBUG_MODE
 enum class TracebackDirection {
@@ -135,6 +135,14 @@ public:
     virtual execution_result solve(const std::string&, const std::string&) = 0;
 };
 
+#ifdef DEBUG_MODE
+#define SETUP_TRACEBACK(S1, S2) setup_traceback((s1), (s2))
+#define SET_TRACEBACK(I, J, V) set_traceback((I), (J), (V))
+#else // DEBUG_MODE
+#define SETUP_TRACEBACK(S1, S2)
+#define SET_TRACEBACK(I, J, V)
+#endif // DEBUG_MODE
+
 class SerialLcsSolver : public LcsSolver {
 private:
 public:
@@ -142,7 +150,7 @@ public:
     execution_result solve(const std::string &s1, const std::string &s2) override {
         size_t m = s1.size();
         size_t n = s2.size();
-        setup_traceback(s1, s2);
+        SETUP_TRACEBACK(s1, s2);
 
         std::vector<size_t> dp1(n + 1, 0), dp2(n + 1, 0);
 
@@ -152,12 +160,12 @@ public:
             for (size_t j = 1; j <= n; j++) {
                 if (s1[i - 1] == s2[j - 1]) {
                     dp2[j] = dp1[j - 1] + 1;
-                    set_traceback(i-1, j-1, TracebackDirection::Both);
+                    SET_TRACEBACK(i-1, j-1, TracebackDirection::Both);
                 } else {
                     if (dp1[j] > dp2[j - 1]) {
-                        set_traceback(i-1, j-1, TracebackDirection::First);
+                        SET_TRACEBACK(i-1, j-1, TracebackDirection::First);
                     } else {
-                        set_traceback(i-1, j-1, TracebackDirection::Second);
+                        SET_TRACEBACK(i-1, j-1, TracebackDirection::Second);
                     }
                     dp2[j] = std::max(dp1[j], dp2[j - 1]);
                 }
@@ -178,29 +186,69 @@ private:
 public:
     ParallelLcsSolver(size_t thread_count, size_t batch_size) : thread_count(thread_count), batch_size(batch_size) { }
     execution_result solve(const std::string &s1, const std::string &s2) override {
-        size_t m = s1.size();
-        size_t n = s2.size();
-        setup_traceback(s1, s2);
+        const size_t m = s1.size();
+        const size_t n = s2.size();
+        SETUP_TRACEBACK(s1, s2);
 
-        size_t dp_size = (m+1)*(n+1);
+        const size_t dp_size = (m+1)*(n+1);
         std::vector<size_t> dp(dp_size, 0);
+        
+        size_t m_block_count = (m / batch_size) + (m % batch_size == 0 ? 0 : 1);
+        size_t n_block_count = (n / batch_size) + (n % batch_size == 0 ? 0 : 1);
+
+        size_t max_allowed_threads = std::min(m_block_count, n_block_count);
+        thread_count = std::min(max_allowed_threads, thread_count);
+        size_t final_block_thread_idx = (m_block_count - 1) % thread_count;
+        size_t total_stripes = (m_block_count / thread_count) + (m_block_count % thread_count == 0 ? 0 : 1);
+        size_t total_iterations = total_stripes * n_block_count + final_block_thread_idx;
+        // std::cout << "Final thread: " << final_block_thread_idx << std::endl;
+        // std::cout << "Threads: " << thread_count << "\nM block count: "  << m_block_count << "\nN block count: " << n_block_count << std::endl;
+        // std::cout << "Total it: " << total_iterations << std::endl;
 
         double start, end;
         start = omp_get_wtime();
-#define DP(i, j) (dp[(i)*m + (j)])
-        for (size_t i = 1; i <= m; i++) {
-            for (size_t j = 1; j <= n; j++) {
-                if (s1[i - 1] == s2[j - 1]) {
-                    DP(i, j) = DP(i-1, j-1) + 1;
-                    set_traceback(i-1, j-1, TracebackDirection::Both);
-                } else {
-                    if (DP(i-1, j) > DP(i, j-1)) {
-                        set_traceback(i-1, j-1, TracebackDirection::First);
-                    } else {
-                        set_traceback(i-1, j-1, TracebackDirection::Second);
+#define DP(I, J) (dp.at((I)*(n+1) + (J)))
+#pragma omp parallel num_threads(thread_count)
+        {
+            for (size_t it_idx = 0; it_idx < total_iterations; it_idx++) {
+// #pragma omp critical
+// {
+//                 std::cout << "Entering " << it_idx << " for " << omp_get_thread_num() << std::endl;
+// }
+                if (it_idx >= omp_get_thread_num()) {
+                    size_t block_i = (it_idx - omp_get_thread_num());
+                    size_t block_j = (block_i / m_block_count) * thread_count + omp_get_thread_num();
+                    block_i %= m_block_count;
+                    if (block_j < n_block_count) {
+                        size_t i_start = block_i * batch_size + 1;
+                        size_t i_end = std::min((block_i + 1) * batch_size, m);
+                        size_t j_start = block_j * batch_size + 1;
+                        size_t j_end = std::min((block_j + 1) * batch_size, n);
+// #pragma omp critical
+//                         {
+//                             std::cout <<
+//                                 "Thread " << omp_get_thread_num() << " block " << block_i << ' ' << block_j << "; " <<
+//                                 "i " << i_start << ' ' << i_end << "; " <<
+//                                 "j " << j_start << ' ' << j_end << "\n";
+//                         }
+                        for (size_t i = i_start; i <= i_end; i++) {
+                            for (size_t j = j_start; j <= j_end; j++) {
+                                if (s1[i - 1] == s2[j - 1]) {
+                                    DP(i, j) = DP(i-1, j-1) + 1;
+                                    SET_TRACEBACK(i-1, j-1, TracebackDirection::Both);
+                                } else {
+                                    if (DP(i-1, j) > DP(i, j-1)) {
+                                        SET_TRACEBACK(i-1, j-1, TracebackDirection::First);
+                                    } else {
+                                        SET_TRACEBACK(i-1, j-1, TracebackDirection::Second);
+                                    }
+                                    DP(i, j) = std::max(DP(i-1, j), DP(i, j-1));
+                                }
+                            }
+                        }
                     }
-                    DP(i, j) = std::max(DP(i-1, j), DP(i, j-1));
                 }
+                #pragma omp barrier
             }
         }
         end = omp_get_wtime();
@@ -251,7 +299,7 @@ int main(int argc, char **argv) {
         std::cout << std::endl;
     }
     {
-        std::unique_ptr<LcsSolver> solver = std::make_unique<ParallelLcsSolver>(8, 256);
+        std::unique_ptr<LcsSolver> solver = std::make_unique<ParallelLcsSolver>(8, 2);
         auto sol = solver->solve(s1, s2);
         std::cout << "Parallel Len = " << sol.length << std::endl;
         auto [trace1, trace2] = solver->get_traceback();
