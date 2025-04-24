@@ -189,15 +189,21 @@ public:
         const size_t m = s1.size();
         const size_t n = s2.size();
         SETUP_TRACEBACK(s1, s2);
-
-        const size_t dp_size = (m+1)*(n+1);
-        std::vector<size_t> dp(dp_size, 0);
         
         size_t m_block_count = (m / batch_size) + (m % batch_size == 0 ? 0 : 1);
         size_t n_block_count = (n / batch_size) + (n % batch_size == 0 ? 0 : 1);
 
         size_t max_allowed_threads = std::min(m_block_count, n_block_count);
-        thread_count = std::min(max_allowed_threads, thread_count);
+        assert(max_allowed_threads >= thread_count);
+        // thread_count = std::min(max_allowed_threads, thread_count);
+        size_t dim_size = batch_size * thread_count;
+        size_t dim_pow;
+        for (dim_pow = 1; dim_pow < dim_size; dim_pow <<= 1)
+            ;
+        const size_t dp_size = dim_size*(n+1);
+        // const size_t dp_size = (n+1)*(m+1);
+        std::vector<size_t> dp(dp_size, 0);
+        size_t dim_mask = dim_pow - 1;
         size_t final_block_thread_idx = (m_block_count - 1) % thread_count;
         size_t total_stripes = (m_block_count / thread_count) + (m_block_count % thread_count == 0 ? 0 : 1);
         size_t total_iterations = total_stripes * n_block_count + final_block_thread_idx;
@@ -206,34 +212,30 @@ public:
         // std::cout << "Total it: " << total_iterations << std::endl;
 
         double start, end;
+        size_t total_wasted = 0;
         start = omp_get_wtime();
-#define DP(I, J) (dp.at((I)*(n+1) + (J)))
+// #define DP(I, J) (dp.at((I-1)*(n) + ((J-1) & (dim_mask))))
+// #define DP(I, J) (dp.at((I-1) + ((J-1)&dim_mask)*m))
+#define DP(I, J) (dp[(I-1) + ((J-1)&(dim_mask))*m])
 #pragma omp parallel num_threads(thread_count)
         {
+            size_t thread_idx = omp_get_thread_num();
             for (size_t it_idx = 0; it_idx < total_iterations; it_idx++) {
-// #pragma omp critical
-// {
-//                 std::cout << "Entering " << it_idx << " for " << omp_get_thread_num() << std::endl;
-// }
-                if (it_idx >= omp_get_thread_num()) {
-                    size_t block_i = (it_idx - omp_get_thread_num());
-                    size_t block_j = (block_i / m_block_count) * thread_count + omp_get_thread_num();
-                    block_i %= m_block_count;
+                if (it_idx >= thread_idx) {
+                    size_t idx_offset = (it_idx - thread_idx);
+                    size_t block_i = idx_offset % m_block_count;
+                    size_t block_j = (idx_offset / m_block_count) * thread_count + thread_idx;
                     if (block_j < n_block_count) {
                         size_t i_start = block_i * batch_size + 1;
                         size_t i_end = std::min((block_i + 1) * batch_size, m);
                         size_t j_start = block_j * batch_size + 1;
                         size_t j_end = std::min((block_j + 1) * batch_size, n);
-// #pragma omp critical
-//                         {
-//                             std::cout <<
-//                                 "Thread " << omp_get_thread_num() << " block " << block_i << ' ' << block_j << "; " <<
-//                                 "i " << i_start << ' ' << i_end << "; " <<
-//                                 "j " << j_start << ' ' << j_end << "\n";
-//                         }
-                        for (size_t i = i_start; i <= i_end; i++) {
-                            for (size_t j = j_start; j <= j_end; j++) {
-                                if (s1[i - 1] == s2[j - 1]) {
+                        for (size_t j = j_start; j <= j_end; j++) {
+                            for (size_t i = i_start; i <= i_end; i++) {
+                                if (i == 1 || j == 1) {
+                                    if (s1[i - 1] == s2[j - 1]) DP(i, j) = 1;
+                                    else DP(i, j) = 0;
+                                } else if (s1[i - 1] == s2[j - 1]) {
                                     DP(i, j) = DP(i-1, j-1) + 1;
                                     SET_TRACEBACK(i-1, j-1, TracebackDirection::Both);
                                 } else {
@@ -254,6 +256,8 @@ public:
         end = omp_get_wtime();
         return execution_result(DP(m, n), end - start);
 #undef DP
+#undef thread_count
+#undef batch_size
     }
 };
 
