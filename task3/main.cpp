@@ -1,8 +1,10 @@
+#include <algorithm>
 #include <cassert>
 #include <cstring>
 #include <iomanip>
 #include <iostream>
 #include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 #include <random>
@@ -28,8 +30,116 @@ struct execution_result {
     execution_result(size_t length, double time) : length(length), time(time) { }
 };
 
+#define DEBUG_MODE
+
+#ifdef DEBUG_MODE
+enum class TracebackDirection {
+    Unknown = 0,
+    First,
+    Second,
+    Both
+};
+
+struct TracebackCharacter {
+    bool taken;
+    char character;
+
+    void write_to_stdout() {
+        if (taken) {
+            std::cout << "\x1B[32m" << character << "\033[0m";
+        } else {
+            std::cout << character;
+        }
+    }
+};
+#endif // DEBUG_MODE
+
 class LcsSolver {
+protected:
+#ifdef DEBUG_MODE
+    size_t m, n;
+    std::optional<std::vector<TracebackDirection>> traceback = std::nullopt;
+    void setup_traceback(size_t m, size_t n) {
+        assert(!traceback.has_value());
+        this->m = m;
+        this->n = n;
+        traceback = std::make_optional(std::vector<TracebackDirection>(n*m, TracebackDirection::Unknown));
+    }
+
+    TracebackDirection get_traceback(size_t x, size_t y) {
+        size_t idx = x*n + y;
+        assert(0 <= x && x < m);
+        assert(0 <= y && y < n);
+        assert(traceback.has_value());
+        auto &traceback_inner = traceback.value();
+        assert(traceback_inner.at(idx) != TracebackDirection::Unknown);
+        return traceback_inner[idx];
+    }
+
+    void set_traceback(size_t x, size_t y, TracebackDirection dir) {
+        size_t idx = x*n + y;
+        assert(0 <= x && x < m);
+        assert(0 <= y && y < n);
+        assert(traceback.has_value());
+        auto &traceback_inner = traceback.value();
+        assert(traceback_inner.at(idx) == TracebackDirection::Unknown);
+        traceback_inner[idx] = dir;
+    }
+#endif // DEBUG_MODE
 public:
+#ifdef DEBUG_MODE
+    std::pair<std::vector<TracebackCharacter>, std::vector<TracebackCharacter>> get_traceback(const std::string &s1, const std::string &s2) {
+        assert(traceback.has_value());
+        std::vector<TracebackCharacter> ret1;
+        std::vector<TracebackCharacter> ret2;
+        size_t xpos = s1.size();
+        size_t ypos = s2.size();
+        while (xpos > 0 && ypos > 0) {
+            TracebackDirection dir = get_traceback(xpos - 1, ypos - 1);
+            switch (dir) {
+            case TracebackDirection::First: {
+                ret1.push_back(TracebackCharacter {
+                    .taken = false,
+                    .character = s1[--xpos],
+                });
+            }; break;
+            case TracebackDirection::Second: {
+                ret2.push_back(TracebackCharacter {
+                    .taken = false,
+                    .character = s2[--ypos],
+                });
+            }; break;
+            case TracebackDirection::Both: {
+                ret1.push_back(TracebackCharacter {
+                    .taken = true,
+                    .character = s1[--xpos],
+                });
+                ret2.push_back(TracebackCharacter {
+                    .taken = true,
+                    .character = s2[--ypos],
+                });
+            }; break;
+            case TracebackDirection::Unknown: assert(false);
+            }
+        }
+        while(xpos) {
+            ret1.push_back(TracebackCharacter {
+                .taken = false,
+                .character = s1[--xpos],
+            });
+        }
+        while(ypos) {
+            ret2.push_back(TracebackCharacter {
+                .taken = false,
+                .character = s2[--ypos],
+            });
+        }
+        std::reverse(ret1.begin(), ret1.end());
+        std::reverse(ret2.begin(), ret2.end());
+        traceback.reset();
+        return {ret1, ret2};
+    }
+#endif // DEBUG_MODE
     virtual ~LcsSolver() = default;
     virtual execution_result solve(const std::string&, const std::string&) = 0;
 };
@@ -41,6 +151,7 @@ public:
     execution_result solve(const std::string &s1, const std::string &s2) override {
         size_t m = s1.size();
         size_t n = s2.size();
+        setup_traceback(m, n);
 
         std::vector<size_t> dp1(n + 1, 0), dp2(n + 1, 0);
 
@@ -50,7 +161,13 @@ public:
             for (size_t j = 1; j <= n; ++j) {
                 if (s1[i - 1] == s2[j - 1]) {
                     dp2[j] = dp1[j - 1] + 1;
+                    set_traceback(i-1, j-1, TracebackDirection::Both);
                 } else {
+                    if (dp1[j] > dp2[j - 1]) {
+                        set_traceback(i-1, j-1, TracebackDirection::First);
+                    } else {
+                        set_traceback(i-1, j-1, TracebackDirection::Second);
+                    }
                     dp2[j] = std::max(dp1[j], dp2[j - 1]);
                 }
             }
@@ -71,6 +188,7 @@ private:
         double start, end;
         size_t m = s1.size();
         size_t n = s2.size();
+        setup_traceback(m, n);
         size_t dp_size = std::max(m, n) + 3;
         assert(s1.size() >= s2.size());
 
@@ -90,8 +208,14 @@ private:
                 size_t y = y_pos + diag_offset;
                 bool char_matches = s1[x - 1] == s2[y - 1];
                 if (char_matches) {
+                    set_traceback(x-1, y-1, TracebackDirection::Both);
                     dp3[x] = dp1[x - 1] + 1;
                 } else {
+                    if (dp2[x - 1] > dp2[x]) {
+                        set_traceback(x-1, y-1, TracebackDirection::First);
+                    } else {
+                        set_traceback(x-1, y-1, TracebackDirection::Second);
+                    }
                     dp3[x] = std::max(
                         dp2[x - 1],
                         dp2[x]
@@ -108,7 +232,7 @@ private:
 public:
     ParallelLcsSolver(size_t thread_count, size_t batch_size) : thread_count(thread_count), batch_size(batch_size) { }
     execution_result solve(const std::string &s1, const std::string &s2) override {
-        if (s1.size() > s2.size()) {
+        if (s1.size() >= s2.size()) {
             return _solve(s1, s2);
         } else {
             return _solve(s2, s1);
@@ -138,6 +262,41 @@ size_t safe_stoul(const char *str) {
     return retval;
 }
 
+#ifdef DEBUG_MODE
+int main(int argc, char **argv) {
+    rotate(&argc, &argv, NULL);
+    std::string s1 = std::string(rotate(&argc, &argv, "Could not read string 1"));
+    std::string s2 = std::string(rotate(&argc, &argv, "Could not read string 2"));
+    {
+        std::unique_ptr<LcsSolver> solver = std::make_unique<SerialLcsSolver>();
+        auto sol = solver->solve(s1, s2);
+        std::cout << "Serial Len = " << sol.length << std::endl;
+        auto [trace1, trace2] = solver->get_traceback(s1, s2);
+        for (auto &t : trace1) {
+            t.write_to_stdout();
+        }
+        std::cout << std::endl;
+        for (auto &t : trace2) {
+            t.write_to_stdout();
+        }
+        std::cout << std::endl;
+    }
+    {
+        std::unique_ptr<LcsSolver> solver = std::make_unique<ParallelLcsSolver>(8, 256);
+        auto sol = solver->solve(s1, s2);
+        std::cout << "Parallel Len = " << sol.length << std::endl;
+        auto [trace1, trace2] = solver->get_traceback(s1, s2);
+        for (auto &t : trace1) {
+            t.write_to_stdout();
+        }
+        std::cout << std::endl;
+        for (auto &t : trace2) {
+            t.write_to_stdout();
+        }
+        std::cout << std::endl;
+    }
+}
+#else // DEBUG_MODE
 int main(int argc, char **argv) {
     rotate(&argc, &argv, NULL);
     const size_t SEED = 1234;
@@ -171,3 +330,4 @@ int main(int argc, char **argv) {
         }
     }
 }
+#endif // DEBUG_MODE
