@@ -30,8 +30,6 @@ struct execution_result {
     execution_result(size_t length, double time) : length(length), time(time) { }
 };
 
-// #define DEBUG_MODE
-
 class ArenaHandle;
 class ArenaMemoryAllocator {
 private:
@@ -121,7 +119,7 @@ protected:
         assert(0 <= y && y < n);
         assert(traceback.has_value());
         auto &traceback_inner = traceback.value();
-        assert(traceback_inner.at(idx) != TracebackDirection::Unknown);
+        // assert(traceback_inner.at(idx) != TracebackDirection::Unknown);
         return traceback_inner[idx];
     }
 
@@ -140,6 +138,27 @@ protected:
 public:
 #ifdef DEBUG_MODE
     std::pair<std::vector<TracebackCharacter>, std::vector<TracebackCharacter>> get_traceback() {
+        char c;
+        for (size_t i = 0; i < m; i++) {
+            for (size_t j = 0; j < m; j++) {
+                switch (get_traceback(i, j)) {
+                case TracebackDirection::Unknown:
+                    c = 'U';
+                    break;
+                case TracebackDirection::First:
+                    c = 'F';
+                    break;
+                case TracebackDirection::Second:
+                    c = 'S';
+                    break;
+                case TracebackDirection::Both:
+                    c = 'B';
+                    break;
+                }
+                // std::cout << c << ' ';
+            }
+            // std::cout << '\n';
+        }
         assert(traceback.has_value());
         std::vector<TracebackCharacter> ret1, ret2;
         size_t xpos = tr1.size(), ypos = tr2.size();
@@ -256,9 +275,9 @@ public:
             ;
         const size_t dp_size = dim_size*(n+1);
         // const size_t dp_size = (n+1)*(m+1);
-        // std::vector<size_t> dp(dp_size, 0);
+        // std::vector<size_t> dp((n+1)*(m+1), 0);
+        // std::vector<std::vector<size_t>> dp(n+1, std::vector<size_t>(m+1, 0));
         size_t *dp = (size_t*)alloc_handle.allocate(sizeof(size_t) * dp_size);
-        for (size_t i = 0; i < dp_size; i++) dp[i] = 0;
         size_t dim_mask = dim_pow - 1;
         size_t final_block_thread_idx = (m_block_count - 1) % thread_count;
         size_t total_stripes = (m_block_count / thread_count) + (m_block_count % thread_count == 0 ? 0 : 1);
@@ -272,11 +291,20 @@ public:
         start = omp_get_wtime();
 // #define DP(I, J) (dp.at((I-1)*(n) + ((J-1) & (dim_mask))))
 // #define DP(I, J) (dp.at((I-1) + ((J-1)&dim_mask)*m))
-#define DP(I, J) (dp[(I-1) + ((J-1)&(dim_mask))*m])
+// #define DP(I, J) (dp[(I-1) + ((J-1)&(dim_mask))*m])
+// #define DP(I, J) (dp[(I-1) + (J-1)*m])
+#define DP(I, J) (dp[(I) + ((J) & dim_mask)*(m+1)])
+// #define DP(I, J) (dp[I][J])
 #pragma omp parallel num_threads(thread_count)
         {
-            #pragma omp for
-            for (size_t i = 0; i < dp_size; i++) dp[dp_size] = 0;
+            #pragma omp for nowait
+            for (size_t i = 0; i <= m; i++) {
+                DP(i, 0) = 0;
+            }
+            #pragma omp for nowait
+            for (size_t j = 1; j <= n; j++) {
+                DP(0, j) = 0;
+            }
             size_t thread_idx = omp_get_thread_num();
             for (size_t it_idx = 0; it_idx < total_iterations; it_idx++) {
                 if (it_idx >= thread_idx) {
@@ -290,10 +318,7 @@ public:
                         size_t j_end = std::min((block_j + 1) * batch_size, n);
                         for (size_t j = j_start; j <= j_end; j++) {
                             for (size_t i = i_start; i <= i_end; i++) {
-                                if (i == 1 || j == 1) {
-                                    if (s1[i - 1] == s2[j - 1]) DP(i, j) = 1;
-                                    else DP(i, j) = 0;
-                                } else if (s1[i - 1] == s2[j - 1]) {
+                                if (s1[i - 1] == s2[j - 1]) {
                                     DP(i, j) = DP(i-1, j-1) + 1;
                                     SET_TRACEBACK(i-1, j-1, TracebackDirection::Both);
                                 } else {
@@ -343,14 +368,17 @@ size_t safe_stoul(const char *str) {
 
 #ifdef DEBUG_MODE
 int main(int argc, char **argv) {
+    ArenaMemoryAllocator alloc(16*1024*1024);
     rotate(&argc, &argv, NULL);
     std::string s1 = std::string(rotate(&argc, &argv, "Could not read string 1"));
     std::string s2 = std::string(rotate(&argc, &argv, "Could not read string 2"));
+    std::unique_ptr<LcsSolver> solver1 = std::make_unique<SerialLcsSolver>(alloc);
+    std::unique_ptr<LcsSolver> solver2 = std::make_unique<ParallelLcsSolver>(alloc, 4, 2);
+    auto sol1 = solver1->solve(s1, s2);
+    auto sol2 = solver2->solve(s1, s2);
     {
-        std::unique_ptr<LcsSolver> solver = std::make_unique<SerialLcsSolver>();
-        auto sol = solver->solve(s1, s2);
-        std::cout << "Serial Len = " << sol.length << std::endl;
-        auto [trace1, trace2] = solver->get_traceback();
+        std::cout << "Serial Len = " << sol1.length << std::endl;
+        auto [trace1, trace2] = solver1->get_traceback();
         for (auto &t : trace1) {
             t.write_to_stdout();
         }
@@ -361,10 +389,8 @@ int main(int argc, char **argv) {
         std::cout << std::endl;
     }
     {
-        std::unique_ptr<LcsSolver> solver = std::make_unique<ParallelLcsSolver>(8, 2);
-        auto sol = solver->solve(s1, s2);
-        std::cout << "Parallel Len = " << sol.length << std::endl;
-        auto [trace1, trace2] = solver->get_traceback();
+        std::cout << "Parallel Len = " << sol2.length << std::endl;
+        auto [trace1, trace2] = solver2->get_traceback();
         for (auto &t : trace1) {
             t.write_to_stdout();
         }
@@ -384,7 +410,8 @@ int main(int argc, char **argv) {
     const size_t string_length = safe_stoul(rotate(&argc, &argv, "Missing string length argument"));
     const size_t thread_count = safe_stoul(rotate(&argc, &argv, "Missing thread count argument"));
     const size_t batch_size = safe_stoul(rotate(&argc, &argv, "Missing batch size argument"));
-    const size_t expected_memory_usage = 2 * sizeof(size_t) * thread_count * batch_size * string_length;
+    const size_t expected_memory_usage = 2 * sizeof(size_t) * thread_count * batch_size * (string_length+1);
+    // const size_t expected_memory_usage = 2 * sizeof(size_t) * (string_length+1) * (string_length+1);
     ArenaMemoryAllocator alloc(expected_memory_usage);
 
     std::mt19937 rng(SEED);
