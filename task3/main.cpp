@@ -220,13 +220,13 @@ public:
         size_t n = s2.size();
         SETUP_TRACEBACK(s1, s2);
 
-        // std::vector<size_t> dp1(n + 1, 0), dp2(n + 1, 0);
-        size_t *dp1 = (size_t*)alloc_handle.allocate(sizeof(size_t) * (n+1));
+        size_t *dp1 = (size_t*)alloc_handle.allocate(sizeof(size_t) * (m+1));
         size_t *dp2 = (size_t*)alloc_handle.allocate(sizeof(size_t) * (n+1));
 
         double start, end;
         start = omp_get_wtime();
-        for (size_t i = 0; i < n+1; i++) dp1[i] = dp2[i] = 0;
+        for (size_t i = 0; i < m+1; i++) dp1[i] = 0;
+        for (size_t i = 0; i < n+1; i++) dp2[i] = 0;
         for (size_t i = 1; i <= m; i++) {
             for (size_t j = 1; j <= n; j++) {
                 if (s1[i - 1] == s2[j - 1]) {
@@ -268,34 +268,21 @@ public:
 
         size_t max_allowed_threads = std::min(m_block_count, n_block_count);
         assert(max_allowed_threads >= thread_count);
-        // thread_count = std::min(max_allowed_threads, thread_count);
         size_t dim_size = batch_size * thread_count;
         size_t dim_pow;
         for (dim_pow = 1; dim_pow < dim_size; dim_pow <<= 1)
             ;
-        const size_t dp_size = dim_size*(n+1);
-        // const size_t dp_size = (n+1)*(m+1);
-        // std::vector<size_t> dp((n+1)*(m+1), 0);
-        // std::vector<std::vector<size_t>> dp(n+1, std::vector<size_t>(m+1, 0));
+        const size_t dp_size = dim_pow*(n+1);
         size_t *dp = (size_t*)alloc_handle.allocate(sizeof(size_t) * dp_size);
         size_t dim_mask = dim_pow - 1;
         size_t final_block_thread_idx = (m_block_count - 1) % thread_count;
         size_t total_stripes = (m_block_count / thread_count) + (m_block_count % thread_count == 0 ? 0 : 1);
         size_t total_iterations = total_stripes * n_block_count + final_block_thread_idx;
-        // std::cout << "Final thread: " << final_block_thread_idx << std::endl;
-        // std::cout << "Threads: " << thread_count << "\nM block count: "  << m_block_count << "\nN block count: " << n_block_count << std::endl;
-        // std::cout << "Total it: " << total_iterations << std::endl;
 
         double start, end;
-        size_t total_wasted = 0;
         start = omp_get_wtime();
-// #define DP(I, J) (dp.at((I-1)*(n) + ((J-1) & (dim_mask))))
-// #define DP(I, J) (dp.at((I-1) + ((J-1)&dim_mask)*m))
-// #define DP(I, J) (dp[(I-1) + ((J-1)&(dim_mask))*m])
-// #define DP(I, J) (dp[(I-1) + (J-1)*m])
-#define DP(I, J) (dp[(I) + ((J) & dim_mask)*(m+1)])
-// #define DP(I, J) (dp[I][J])
-#pragma omp parallel num_threads(thread_count)
+        #define DP(I, J) (dp[(I) + ((J) & dim_mask)*(m+1)])
+        #pragma omp parallel num_threads(thread_count)
         {
             #pragma omp for nowait
             for (size_t i = 0; i <= m; i++) {
@@ -338,9 +325,7 @@ public:
         }
         end = omp_get_wtime();
         return execution_result(DP(m, n), end - start);
-#undef DP
-#undef thread_count
-#undef batch_size
+        #undef DP
     }
 };
 
@@ -402,44 +387,57 @@ int main(int argc, char **argv) {
     }
 }
 #else // DEBUG_MODE
+
+enum class SolverType {
+    Serial,
+    Parallel,
+};
+
 int main(int argc, char **argv) {
     rotate(&argc, &argv, NULL);
     const size_t SEED = 1234;
     const size_t UNIQUE_CHAR_COUNT = 8;
+    const size_t RUN_COUNT = 5;
+
+    SolverType solver_type;
+    const std::string solver_type_str = std::string(rotate(&argc, &argv, "Missing solver type argument"));
+    if (solver_type_str == "serial") { solver_type = SolverType::Serial; }
+    else if (solver_type_str == "parallel") { solver_type = SolverType::Parallel; }
+    else { std::cout << "Unknown type " << solver_type_str << ", expected serial or parallel" << std::endl; return 1; }
 
     const size_t string_length = safe_stoul(rotate(&argc, &argv, "Missing string length argument"));
-    const size_t thread_count = safe_stoul(rotate(&argc, &argv, "Missing thread count argument"));
-    const size_t batch_size = safe_stoul(rotate(&argc, &argv, "Missing batch size argument"));
-    const size_t expected_memory_usage = 2 * sizeof(size_t) * thread_count * batch_size * (string_length+1);
-    // const size_t expected_memory_usage = 2 * sizeof(size_t) * (string_length+1) * (string_length+1);
-    ArenaMemoryAllocator alloc(expected_memory_usage);
+    std::unique_ptr<ArenaMemoryAllocator> allocator;
+    std::unique_ptr<LcsSolver> solver;
+    std::string solver_info = "Unknown";
+    if (solver_type == SolverType::Serial) {
+        const size_t expected_memory_usage = 2 * sizeof(size_t) * (string_length + 1);
+        allocator = std::make_unique<ArenaMemoryAllocator>(expected_memory_usage);
+        solver = std::make_unique<SerialLcsSolver>(*allocator);
+        solver_info = "Serial";
+    } else if (solver_type == SolverType::Parallel) {
+        const size_t thread_count = safe_stoul(rotate(&argc, &argv, "Missing thread count argument"));
+        const size_t batch_size = safe_stoul(rotate(&argc, &argv, "Missing batch size argument"));
+        const size_t expected_memory_usage = 2 * sizeof(size_t) * thread_count * batch_size * (string_length+1);
+        allocator = std::make_unique<ArenaMemoryAllocator>(expected_memory_usage);
+        solver = std::make_unique<ParallelLcsSolver>(*allocator, thread_count, batch_size);
+        std::stringstream ss;
+        ss << "Parallel Threads=" << thread_count << " BatchSize=" << batch_size;
+        solver_info = ss.str();
+    } else { assert(false); }
 
     std::mt19937 rng(SEED);
-    std::unique_ptr<LcsSolver> solver1 = std::make_unique<SerialLcsSolver>(alloc);
-    std::unique_ptr<LcsSolver> solver2 = std::make_unique<ParallelLcsSolver>(alloc, thread_count, batch_size);
     std::vector<std::pair<std::string, std::string>> V;
-    for (size_t i = 0; i < 5; i++) {
+    for (size_t i = 0; i < RUN_COUNT; i++) {
         std::string s1 = generate_string(rng, UNIQUE_CHAR_COUNT, string_length);
         std::string s2 = generate_string(rng, UNIQUE_CHAR_COUNT, string_length);
         V.push_back({std::move(s1), std::move(s2)});
     }
+    std::cout << solver_info << " Len=" << string_length << " Seed=" << SEED << " CharCount=" << UNIQUE_CHAR_COUNT << '\n';
     for (auto &[s1, s2] : V) {
-        auto result1 = solver1->solve(s1, s2);
-        auto result2 = solver2->solve(s1, s2);
-        double speedup1 = result1.time / result2.time;
+        auto result = solver->solve(s1, s2);
         std::cout <<
-            "S1=" << std::setprecision(3) << std::fixed << speedup1 <<
-            ' ' << std::setw(7) << s1.length() <<
-            ' ' << std::setw(7) << s2.length() << 
-            ' ' << std::setw(7) << result1.length << 
-            ' ' << std::setw(7) << result2.length << 
-            ' ' << std::fixed << std::setprecision(4) << result1.time <<
-            ' ' << std::fixed << std::setprecision(4) << result2.time << std::endl;
-        if (result1.length != result2.length) {
-            std::cout << s1 << std::endl;
-            std::cout << s2 << std::endl;
-            return 1;
-        }
+            "LCS: " << std::setw(7) << result.length <<
+            " Time: " << std::fixed << std::setprecision(9) << result.time << '\n';
     }
 }
 #endif // DEBUG_MODE
