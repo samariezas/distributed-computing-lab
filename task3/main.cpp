@@ -268,7 +268,7 @@ public:
 
         size_t max_allowed_threads = std::min(m_block_count, n_block_count);
         assert(max_allowed_threads >= thread_count);
-        size_t dim_size = batch_size * thread_count;
+        size_t dim_size = (batch_size * thread_count + 1);
         size_t dim_pow;
         for (dim_pow = 1; dim_pow < dim_size; dim_pow <<= 1)
             ;
