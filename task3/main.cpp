@@ -397,7 +397,7 @@ int main(int argc, char **argv) {
     rotate(&argc, &argv, NULL);
     const size_t SEED = 1234;
     const size_t UNIQUE_CHAR_COUNT = 8;
-    const size_t RUN_COUNT = 3;
+    const size_t RUN_COUNT = 5;
 
     SolverType solver_type;
     const std::string solver_type_str = std::string(rotate(&argc, &argv, "Missing solver type argument"));
