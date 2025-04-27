@@ -1,0 +1,3 @@
+Binary checksum: 26ab392e77cce66d31f0b3ed1ed96228391e889a
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job167817/slurm_script: line 4: 3768835 Aborted                 ./task3 $@

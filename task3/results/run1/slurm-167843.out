@@ -1,0 +1,5 @@
+Binary checksum: 26ab392e77cce66d31f0b3ed1ed96228391e889a
+Parallel Threads=32 BatchSize=512 Len=32768 Seed=1234 CharCount=8
+LCS:   16832 Time: 0.996792305
+LCS:   16832 Time: 0.433252514
+LCS:   16832 Time: 0.418784962
