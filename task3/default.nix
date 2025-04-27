@@ -4,6 +4,7 @@ pkgs.stdenv.mkDerivation {
   name = "pdf";
   src = ./.;
   buildInputs = with pkgs; [
+    gnuplot
     # tex pkgs
     (texlive.combine {
       inherit (texlive)
@@ -19,6 +20,9 @@ pkgs.stdenv.mkDerivation {
         hyphen-lithuanian
         makecell
         framed
+        gnuplottex
+        moreverb
+        catchfile
         algorithms
         algorithmicx
         algpseudocodex;
