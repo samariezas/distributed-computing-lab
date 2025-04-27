@@ -1,0 +1,11 @@
+Simple system multithreading performance test. Ver 1.3
+Parameters: <number threads 1..16> <workload: 1..100000000>
+#Make auto test: find workload for > 1 sec...
+#nThreads #workload #timeS #speedup
+1 2048 1.161 1.0
+2 2048 0.593 1.957841483979764
+4 2048 0.319 3.639498432601881
+8 2048 0.169 6.8698224852071
+16 2048 0.1 11.61
+32 2048 0.077 15.077922077922079
+#completed
