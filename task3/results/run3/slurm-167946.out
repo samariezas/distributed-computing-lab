@@ -1,0 +1,166 @@
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=64 Len=8192 Seed=1234 CharCount=8
+LCS:    4217 Time: 0.033633898
+LCS:    4217 Time: 0.028833799
+LCS:    4217 Time: 0.028688568
+LCS:    4217 Time: 0.028754122
+LCS:    4217 Time: 0.028707765
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=128 Len=8192 Seed=1234 CharCount=8
+LCS:    4217 Time: 0.034574315
+LCS:    4217 Time: 0.029842467
+LCS:    4217 Time: 0.029937167
+LCS:    4217 Time: 0.029916083
+LCS:    4217 Time: 0.029908517
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=256 Len=8192 Seed=1234 CharCount=8
+LCS:    4217 Time: 0.036274632
+LCS:    4217 Time: 0.028792144
+LCS:    4217 Time: 0.028825382
+LCS:    4217 Time: 0.028776232
+LCS:    4217 Time: 0.028973616
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=512 Len=8192 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job167946/slurm_script: line 17: 2644842 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=1024 Len=8192 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job167946/slurm_script: line 17: 2644845 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=64 Len=16384 Seed=1234 CharCount=8
+LCS:    8420 Time: 0.124130319
+LCS:    8420 Time: 0.119551542
+LCS:    8420 Time: 0.119573112
+LCS:    8420 Time: 0.119623077
+LCS:    8420 Time: 0.119296731
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=128 Len=16384 Seed=1234 CharCount=8
+LCS:    8420 Time: 0.124836350
+LCS:    8420 Time: 0.120776778
+LCS:    8420 Time: 0.120697549
+LCS:    8420 Time: 0.120897262
+LCS:    8420 Time: 0.120764404
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=256 Len=16384 Seed=1234 CharCount=8
+LCS:    8420 Time: 0.115921507
+LCS:    8420 Time: 0.109745014
+LCS:    8420 Time: 0.109925933
+LCS:    8420 Time: 0.109776132
+LCS:    8420 Time: 0.109654659
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=512 Len=16384 Seed=1234 CharCount=8
+LCS:    8420 Time: 0.109774712
+LCS:    8420 Time: 0.102803625
+LCS:    8420 Time: 0.102693155
+LCS:    8420 Time: 0.102629211
+LCS:    8420 Time: 0.102630907
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=1024 Len=16384 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job167946/slurm_script: line 17: 2645022 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=64 Len=32768 Seed=1234 CharCount=8
+LCS:   16832 Time: 0.477571057
+LCS:   16832 Time: 0.474353417
+LCS:   16832 Time: 0.440326341
+LCS:   16832 Time: 0.393243702
+LCS:   16832 Time: 0.400296657
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=128 Len=32768 Seed=1234 CharCount=8
+LCS:   16832 Time: 0.469252812
+LCS:   16832 Time: 0.466788747
+LCS:   16832 Time: 0.470661465
+LCS:   16832 Time: 0.424651892
+LCS:   16832 Time: 0.432074954
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=256 Len=32768 Seed=1234 CharCount=8
+LCS:   16832 Time: 0.439519985
+LCS:   16832 Time: 0.435095909
+LCS:   16832 Time: 0.537503276
+LCS:   16832 Time: 0.525693787
+LCS:   16832 Time: 0.268884476
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=512 Len=32768 Seed=1234 CharCount=8
+LCS:   16832 Time: 0.399254152
+LCS:   16832 Time: 0.390289117
+LCS:   16832 Time: 0.412327538
+LCS:   16832 Time: 0.553094935
+LCS:   16832 Time: 0.537341959
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=1024 Len=32768 Seed=1234 CharCount=8
+LCS:   16832 Time: 0.419726881
+LCS:   16832 Time: 0.411791939
+LCS:   16832 Time: 0.413586402
+LCS:   16832 Time: 0.414261967
+LCS:   16832 Time: 0.413107826
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=64 Len=65536 Seed=1234 CharCount=8
+LCS:   33673 Time: 1.961385379
+LCS:   33673 Time: 1.749295732
+LCS:   33673 Time: 1.493867840
+LCS:   33673 Time: 1.360106362
+LCS:   33673 Time: 1.359108504
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=128 Len=65536 Seed=1234 CharCount=8
+LCS:   33673 Time: 2.118126134
+LCS:   33673 Time: 1.174417076
+LCS:   33673 Time: 1.170794954
+LCS:   33673 Time: 1.188511118
+LCS:   33673 Time: 1.173816309
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=256 Len=65536 Seed=1234 CharCount=8
+LCS:   33673 Time: 2.074688302
+LCS:   33673 Time: 1.488029809
+LCS:   33673 Time: 1.049789135
+LCS:   33673 Time: 1.050661563
+LCS:   33673 Time: 1.050432311
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=512 Len=65536 Seed=1234 CharCount=8
+LCS:   33673 Time: 1.724827330
+LCS:   33673 Time: 1.845706222
+LCS:   33673 Time: 1.687867540
+LCS:   33673 Time: 1.631209058
+LCS:   33673 Time: 1.570948953
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=1024 Len=65536 Seed=1234 CharCount=8
+LCS:   33673 Time: 1.523123358
+LCS:   33673 Time: 1.515545370
+LCS:   33673 Time: 1.516017045
+LCS:   33673 Time: 1.515834963
+LCS:   33673 Time: 1.515562289
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=64 Len=131072 Seed=1234 CharCount=8
+LCS:   67423 Time: 6.479741929
+LCS:   67423 Time: 5.979117236
+LCS:   67423 Time: 5.617167106
+LCS:   67423 Time: 5.454027841
+LCS:   67423 Time: 5.351804620
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=128 Len=131072 Seed=1234 CharCount=8
+LCS:   67423 Time: 8.498834340
+LCS:   67423 Time: 6.563482363
+LCS:   67423 Time: 5.381682802
+LCS:   67423 Time: 5.220088939
+LCS:   67423 Time: 5.405597853
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=256 Len=131072 Seed=1234 CharCount=8
+LCS:   67423 Time: 7.907335130
+LCS:   67423 Time: 7.025527714
+LCS:   67423 Time: 6.364566097
+LCS:   67423 Time: 5.717171582
+LCS:   67423 Time: 5.349938535
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=512 Len=131072 Seed=1234 CharCount=8
+LCS:   67423 Time: 7.547098323
+LCS:   67423 Time: 6.934490320
+LCS:   67423 Time: 6.923216833
+LCS:   67423 Time: 6.919581240
+LCS:   67423 Time: 6.920698935
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=1024 Len=131072 Seed=1234 CharCount=8
+LCS:   67423 Time: 8.161495044
+LCS:   67423 Time: 7.227164989
+LCS:   67423 Time: 6.769077625
+LCS:   67423 Time: 6.795747188
+LCS:   67423 Time: 6.759564706

@@ -1,0 +1,175 @@
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=4 BatchSize=64 Len=8192 Seed=1234 CharCount=8
+LCS:    4217 Time: 0.066308546
+LCS:    4217 Time: 0.055834370
+LCS:    4217 Time: 0.056396629
+LCS:    4217 Time: 0.055469245
+LCS:    4217 Time: 0.055066851
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=4 BatchSize=128 Len=8192 Seed=1234 CharCount=8
+LCS:    4217 Time: 0.054812774
+LCS:    4217 Time: 0.046636104
+LCS:    4217 Time: 0.046007621
+LCS:    4217 Time: 0.045698008
+LCS:    4217 Time: 0.045858161
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=4 BatchSize=256 Len=8192 Seed=1234 CharCount=8
+LCS:    4217 Time: 0.049633069
+LCS:    4217 Time: 0.039588717
+LCS:    4217 Time: 0.039702537
+LCS:    4217 Time: 0.039689801
+LCS:    4217 Time: 0.039661396
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=4 BatchSize=512 Len=8192 Seed=1234 CharCount=8
+LCS:    4217 Time: 0.047339534
+LCS:    4217 Time: 0.037664134
+LCS:    4217 Time: 0.037645462
+LCS:    4217 Time: 0.037594035
+LCS:    4217 Time: 0.037353524
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=4 BatchSize=1024 Len=8192 Seed=1234 CharCount=8
+LCS:    4217 Time: 0.051995819
+LCS:    4217 Time: 0.042836794
+LCS:    4217 Time: 0.043557501
+LCS:    4217 Time: 0.042910664
+LCS:    4217 Time: 0.042762598
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=4 BatchSize=64 Len=16384 Seed=1234 CharCount=8
+LCS:    8420 Time: 0.265648220
+LCS:    8420 Time: 0.258309130
+LCS:    8420 Time: 0.256133443
+LCS:    8420 Time: 0.259224865
+LCS:    8420 Time: 0.258532039
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=4 BatchSize=128 Len=16384 Seed=1234 CharCount=8
+LCS:    8420 Time: 0.215731310
+LCS:    8420 Time: 0.202386727
+LCS:    8420 Time: 0.201997988
+LCS:    8420 Time: 0.202436809
+LCS:    8420 Time: 0.203966332
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=4 BatchSize=256 Len=16384 Seed=1234 CharCount=8
+LCS:    8420 Time: 0.176496154
+LCS:    8420 Time: 0.166409152
+LCS:    8420 Time: 0.166949913
+LCS:    8420 Time: 0.167913249
+LCS:    8420 Time: 0.167631173
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=4 BatchSize=512 Len=16384 Seed=1234 CharCount=8
+LCS:    8420 Time: 0.162167916
+LCS:    8420 Time: 0.152685617
+LCS:    8420 Time: 0.153820691
+LCS:    8420 Time: 0.152580828
+LCS:    8420 Time: 0.152521715
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=4 BatchSize=1024 Len=16384 Seed=1234 CharCount=8
+LCS:    8420 Time: 0.164958047
+LCS:    8420 Time: 0.154093206
+LCS:    8420 Time: 0.154133951
+LCS:    8420 Time: 0.154301683
+LCS:    8420 Time: 0.157148559
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=4 BatchSize=64 Len=32768 Seed=1234 CharCount=8
+LCS:   16832 Time: 1.097062023
+LCS:   16832 Time: 1.081441125
+LCS:   16832 Time: 1.088891029
+LCS:   16832 Time: 1.081008848
+LCS:   16832 Time: 1.086246702
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=4 BatchSize=128 Len=32768 Seed=1234 CharCount=8
+LCS:   16832 Time: 0.816514588
+LCS:   16832 Time: 0.818673600
+LCS:   16832 Time: 0.807862733
+LCS:   16832 Time: 0.818512535
+LCS:   16832 Time: 0.808715476
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=4 BatchSize=256 Len=32768 Seed=1234 CharCount=8
+LCS:   16832 Time: 0.678137239
+LCS:   16832 Time: 0.681076575
+LCS:   16832 Time: 0.667720023
+LCS:   16832 Time: 0.681234468
+LCS:   16832 Time: 0.668209592
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=4 BatchSize=512 Len=32768 Seed=1234 CharCount=8
+LCS:   16832 Time: 0.608618310
+LCS:   16832 Time: 0.621402693
+LCS:   16832 Time: 0.599593796
+LCS:   16832 Time: 0.622443834
+LCS:   16832 Time: 0.609714714
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=4 BatchSize=1024 Len=32768 Seed=1234 CharCount=8
+LCS:   16832 Time: 0.610253309
+LCS:   16832 Time: 0.644177147
+LCS:   16832 Time: 0.602215454
+LCS:   16832 Time: 0.643020754
+LCS:   16832 Time: 0.601503027
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=4 BatchSize=64 Len=65536 Seed=1234 CharCount=8
+LCS:   33673 Time: 4.560880588
+LCS:   33673 Time: 4.533575581
+LCS:   33673 Time: 4.533010851
+LCS:   33673 Time: 4.548642722
+LCS:   33673 Time: 4.522498452
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=4 BatchSize=128 Len=65536 Seed=1234 CharCount=8
+LCS:   33673 Time: 3.404197856
+LCS:   33673 Time: 3.397295186
+LCS:   33673 Time: 3.399245560
+LCS:   33673 Time: 3.387702932
+LCS:   33673 Time: 3.387246720
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=4 BatchSize=256 Len=65536 Seed=1234 CharCount=8
+LCS:   33673 Time: 2.811086427
+LCS:   33673 Time: 2.808876908
+LCS:   33673 Time: 2.850091587
+LCS:   33673 Time: 2.920414834
+LCS:   33673 Time: 2.782001727
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=4 BatchSize=512 Len=65536 Seed=1234 CharCount=8
+LCS:   33673 Time: 2.552555524
+LCS:   33673 Time: 2.566345511
+LCS:   33673 Time: 2.567108593
+LCS:   33673 Time: 2.527083170
+LCS:   33673 Time: 2.826884695
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=4 BatchSize=1024 Len=65536 Seed=1234 CharCount=8
+LCS:   33673 Time: 2.517280479
+LCS:   33673 Time: 2.500629898
+LCS:   33673 Time: 2.653184189
+LCS:   33673 Time: 2.791656687
+LCS:   33673 Time: 2.496293286
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=4 BatchSize=64 Len=131072 Seed=1234 CharCount=8
+LCS:   67423 Time: 27.996845368
+LCS:   67423 Time: 27.894443805
+LCS:   67423 Time: 27.839888029
+LCS:   67423 Time: 27.808809212
+LCS:   67423 Time: 27.848457401
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=4 BatchSize=128 Len=131072 Seed=1234 CharCount=8
+LCS:   67423 Time: 25.264906127
+LCS:   67423 Time: 24.864388383
+LCS:   67423 Time: 24.732905674
+LCS:   67423 Time: 24.672239165
+LCS:   67423 Time: 24.677074739
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=4 BatchSize=256 Len=131072 Seed=1234 CharCount=8
+LCS:   67423 Time: 23.920821793
+LCS:   67423 Time: 23.241832605
+LCS:   67423 Time: 22.841459657
+LCS:   67423 Time: 22.536721227
+LCS:   67423 Time: 22.492212938
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=4 BatchSize=512 Len=131072 Seed=1234 CharCount=8
+LCS:   67423 Time: 23.324404393
+LCS:   67423 Time: 21.725187786
+LCS:   67423 Time: 21.918148435
+LCS:   67423 Time: 22.024279686
+LCS:   67423 Time: 21.508310081
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=4 BatchSize=1024 Len=131072 Seed=1234 CharCount=8
+LCS:   67423 Time: 22.370497090
+LCS:   67423 Time: 22.708559939
+LCS:   67423 Time: 22.317221720
+LCS:   67423 Time: 21.642303473
+LCS:   67423 Time: 21.764909215
