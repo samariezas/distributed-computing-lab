@@ -50,6 +50,9 @@ for fname in os.listdir(dir_to_parse):
                 run_results = lines[1:]
                 run_info = run_info_line.split(' ')
                 run_type = run_info[0]
+                if not run_results:
+                    print(f'W: skipping {full_fname}')
+                    continue
                 if not run_results[0].startswith('LCS'):
                     print(f'W: weird line {run_results[0].strip()}')
                     continue
@@ -98,34 +101,58 @@ def generate_len(batch_size, thread_count):
 
 import subprocess
 
-def generate_text(vals, logscale=None):
+def generate_text(fname, vals, titles=None, xlabel=None, ylabel=None, keyloc=None, logscale=None, outloc=None):
     retval = []
+    if xlabel is not None:
+        retval.append(f"set xlabel '{xlabel}'")
+    if ylabel is not None:
+        retval.append(f"set ylabel '{ylabel}'")
+    if outloc is not None:
+        retval.append('set terminal pdf size 5, 3.5 color')
+        retval.append(f"set output '{os.path.join(outloc, fname)}'")
+    if keyloc is not None:
+        retval.append(f'set key {keyloc}')
     if logscale is not None:
-        retval.append(f'set logscale {logscale}')
-    retval.append("plot [] [0:] " + ', '.join(f"'-' with linespoints title 'line{i+1}'" for i in range(len(vals))))
+        retval.append(f'set logscale {logscale} 2')
+    if titles is None:
+        titles = [f'line{i+1}' for i in range(len(vals))]
+    assert len(titles) == len(vals)
+    retval.append(f"plot [] [0:] " + ', '.join(f"'-' with linespoints lw 2 title '{i}'" for i in titles))
     for v in vals:
         retval.extend(f'{a} {b}' for a, b in v)
         retval.append('e')
     print(retval)
     return '\n'.join(retval).encode()
 
-subprocess.run(['gnuplot', '-persist'], input=generate_text(
-        [generate_threads(256, 128*1024), generate_threads(256, 16*1024), generate_threads(256, 32*1024)]
+outloc = './pytex'
+
+subprocess.run(['gnuplot', '-persist'], input=generate_text('plot1.pdf',
+        [
+            generate_threads(256, 16*1024),
+            generate_threads(256, 32*1024),
+            generate_threads(256, 64*1024),
+            generate_threads(256, 128*1024),
+        ], titles=['16 384 simbolių', '32 768 simbolių', '65 536 simbolių', '131 072 simbolių'],
+        keyloc='bottom right', outloc=outloc,
+        xlabel='Branduolių skaičius', ylabel='Spartinimas'
     )
 )
-subprocess.run(['gnuplot', '-persist'], input=generate_text(
+subprocess.run(['gnuplot', '-persist'], input=generate_text('plot2.pdf',
     [
-        generate_batch(4, 32*1024),
-        generate_batch(8, 32*1024),
-        generate_batch(16, 32*1024),
-    ]
+        generate_batch(2,  8*1024),
+        generate_batch(4,  8*1024),
+        generate_batch(8,  8*1024),
+        generate_batch(16, 8*1024),
+    ], titles=['2 branduoliai', '4 branduoliai', '8 branduoliai', '16 branduolių'], logscale='x', outloc=outloc, keyloc='bottom right',
+        xlabel='Grūdo dydis', ylabel='Spartinimas'
 ))
-subprocess.run(['gnuplot', '-persist'], input=generate_text(
+subprocess.run(['gnuplot', '-persist'], input=generate_text('plot3.pdf',
     [
-        generate_len(128, 4),
-        generate_len(256, 4),
-        generate_len(512, 4),
-        generate_len(1024, 4),
-    ]
+        generate_len(128,  8),
+        generate_len(256,  8),
+        generate_len(512,  8),
+        generate_len(1024, 8),
+    ], titles=['Grūdo dydis 128', 'Grūdo dydis 256', 'Grūdo dydis 512', 'Grūdo dydis 1024'], logscale='x', outloc=outloc, keyloc='bottom right',
+    xlabel='Simbolių eilutės ilgis', ylabel='Spartinimas'
 ))
 

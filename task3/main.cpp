@@ -12,7 +12,6 @@
 #include <array>
 #include <omp.h>
 
-#define DEBUG_MODE
 char *rotate(int *argc, char ***argv, const char *msg) {
     if (*argc == 0) {
         if (msg) std::cerr << msg << std::endl;

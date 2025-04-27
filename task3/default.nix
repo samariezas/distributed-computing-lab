@@ -23,6 +23,13 @@ pkgs.stdenv.mkDerivation {
         gnuplottex
         moreverb
         catchfile
+        psfrag
+        pst-pdf
+        auto-pst-pdf
+        pstricks
+        luatex85
+        environ
+        preview
         algorithms
         algorithmicx
         algpseudocodex;
