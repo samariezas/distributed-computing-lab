@@ -3,6 +3,7 @@
 #include <cstring>
 #include <iomanip>
 #include <iostream>
+#include <limits>
 #include <memory>
 #include <optional>
 #include <string>
@@ -11,6 +12,7 @@
 #include <array>
 #include <omp.h>
 
+#define DEBUG_MODE
 char *rotate(int *argc, char ***argv, const char *msg) {
     if (*argc == 0) {
         if (msg) std::cerr << msg << std::endl;
@@ -103,6 +105,7 @@ protected:
 #ifdef DEBUG_MODE
     std::string tr1, tr2;
     size_t m, n;
+    std::optional<std::vector<size_t>> dp = std::nullopt;
     std::optional<std::vector<TracebackDirection>> traceback = std::nullopt;
     void setup_traceback(const std::string &s1, const std::string &s2) {
         assert(!traceback.has_value());
@@ -111,6 +114,7 @@ protected:
         this->m = tr1.size();
         this->n = tr2.size();
         traceback = std::make_optional(std::vector<TracebackDirection>(n*m, TracebackDirection::Unknown));
+        dp = std::make_optional(std::vector<size_t>(n*m, std::numeric_limits<size_t>::max()));
     }
 
     TracebackDirection get_traceback(size_t x, size_t y) {
@@ -137,28 +141,50 @@ protected:
     LcsSolver(ArenaMemoryAllocator &alloc) : alloc(alloc) { }
 public:
 #ifdef DEBUG_MODE
-    std::pair<std::vector<TracebackCharacter>, std::vector<TracebackCharacter>> get_traceback() {
-        char c;
+    size_t& get_dp(size_t x, size_t y) {
+        assert(this->dp.has_value());
+        assert(x > 0 && x <= m);
+        assert(y > 0 && y <= n);
+        x--; y--;
+        size_t idx = x*n + y;
+        return this->dp.value().at(idx);
+    }
+
+    void print_dp_arr(void) {
         for (size_t i = 0; i < m; i++) {
-            for (size_t j = 0; j < m; j++) {
+            for (size_t j = 0; j < n; j++) {
+                std::cout << std::setw(2) << get_dp(i+1, j+1) << ' ';
+            }
+            std::cout << std::endl;
+        }
+    }
+
+    void print_traceback_arr(void) {
+        for (size_t i = 0; i < m; i++) {
+            for (size_t j = 0; j < n; j++) {
+                char c;
                 switch (get_traceback(i, j)) {
                 case TracebackDirection::Unknown:
-                    c = 'U';
+                    c = '-';
                     break;
                 case TracebackDirection::First:
-                    c = 'F';
+                    c = 'U';
                     break;
                 case TracebackDirection::Second:
-                    c = 'S';
+                    c = 'L';
                     break;
                 case TracebackDirection::Both:
                     c = 'B';
                     break;
+                default: assert(false);
                 }
-                // std::cout << c << ' ';
+                std::cout << std::setw(2) << c << ' ';
             }
-            // std::cout << '\n';
+            std::cout << std::endl;
         }
+    }
+
+    std::pair<std::vector<TracebackCharacter>, std::vector<TracebackCharacter>> get_traceback() {
         assert(traceback.has_value());
         std::vector<TracebackCharacter> ret1, ret2;
         size_t xpos = tr1.size(), ypos = tr2.size();
@@ -203,11 +229,13 @@ public:
 };
 
 #ifdef DEBUG_MODE
-#define SETUP_TRACEBACK(S1, S2) setup_traceback((s1), (s2))
-#define SET_TRACEBACK(I, J, V) set_traceback((I), (J), (V))
+#define SETUP_TRACEBACK(S1, S2) do { setup_traceback((s1), (s2)); } while(0)
+#define SET_TRACEBACK(I, J, V) do { set_traceback((I), (J), (V)); } while(0)
+#define SET_DP(I, J, V) do { get_dp((I), (J)) = (V); } while(0)
 #else // DEBUG_MODE
 #define SETUP_TRACEBACK(S1, S2)
 #define SET_TRACEBACK(I, J, V)
+#define SET_DP(I, J, V)
 #endif // DEBUG_MODE
 
 class SerialLcsSolver : public LcsSolver {
@@ -240,6 +268,7 @@ public:
                     }
                     dp2[j] = std::max(dp1[j], dp2[j - 1]);
                 }
+                SET_DP(i, j, dp2[j]);
             }
             std::swap(dp1, dp2);
         }
@@ -294,6 +323,12 @@ public:
             }
             size_t thread_idx = omp_get_thread_num();
             for (size_t it_idx = 0; it_idx < total_iterations; it_idx++) {
+#ifdef DEBUG_MODE
+                #pragma omp single
+                {
+                    std::cout << "Time = " << it_idx + 1 << std::endl;
+                }
+#endif
                 if (it_idx >= thread_idx) {
                     size_t idx_offset = (it_idx - thread_idx);
                     size_t block_i = idx_offset % m_block_count;
@@ -303,6 +338,14 @@ public:
                         size_t i_end = std::min((block_i + 1) * batch_size, m);
                         size_t j_start = block_j * batch_size + 1;
                         size_t j_end = std::min((block_j + 1) * batch_size, n);
+#ifdef DEBUG_MODE
+                    #pragma omp critical
+                    {
+                        std::cout << "Thread #" << thread_idx+1 << " working on block (" << block_i << "; " << block_j << ")"
+                            << ", i range [" << i_start << "; " << i_end << "]"
+                            << ", j range [" << j_start << "; " << j_end << "]" << std::endl;
+                    }
+#endif
                         for (size_t j = j_start; j <= j_end; j++) {
                             for (size_t i = i_start; i <= i_end; i++) {
                                 if (s1[i - 1] == s2[j - 1]) {
@@ -316,11 +359,18 @@ public:
                                     }
                                     DP(i, j) = std::max(DP(i-1, j), DP(i, j-1));
                                 }
+                                SET_DP(i, j, DP(i, j));
                             }
                         }
                     }
                 }
                 #pragma omp barrier
+#ifdef DEBUG_MODE
+                #pragma omp single
+                {
+                    std::cout << "Barrier passed" << std::endl;
+                }
+#endif
             }
         }
         end = omp_get_wtime();
@@ -355,12 +405,22 @@ size_t safe_stoul(const char *str) {
 int main(int argc, char **argv) {
     ArenaMemoryAllocator alloc(16*1024*1024);
     rotate(&argc, &argv, NULL);
+    const size_t thread_count = safe_stoul(rotate(&argc, &argv, "Missing thread count parameter"));
+    const size_t batch_size = safe_stoul(rotate(&argc, &argv, "Missing batch size parameter"));
     std::string s1 = std::string(rotate(&argc, &argv, "Could not read string 1"));
     std::string s2 = std::string(rotate(&argc, &argv, "Could not read string 2"));
     std::unique_ptr<LcsSolver> solver1 = std::make_unique<SerialLcsSolver>(alloc);
-    std::unique_ptr<LcsSolver> solver2 = std::make_unique<ParallelLcsSolver>(alloc, 4, 2);
+    std::unique_ptr<LcsSolver> solver2 = std::make_unique<ParallelLcsSolver>(alloc, thread_count, batch_size);
     auto sol1 = solver1->solve(s1, s2);
     auto sol2 = solver2->solve(s1, s2);
+    std::cout << "Serial Traceback:\n";
+    solver1->print_traceback_arr();
+    std::cout << "Serial DP:\n";
+    solver1->print_dp_arr();
+    std::cout << "Parallel Traceback:\n";
+    solver2->print_traceback_arr();
+    std::cout << "Parallel DP:\n";
+    solver2->print_dp_arr();
     {
         std::cout << "Serial Len = " << sol1.length << std::endl;
         auto [trace1, trace2] = solver1->get_traceback();
@@ -385,6 +445,7 @@ int main(int argc, char **argv) {
         }
         std::cout << std::endl;
     }
+    assert(sol1.length == sol2.length);
 }
 #else // DEBUG_MODE
 
