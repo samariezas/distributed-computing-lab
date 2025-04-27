@@ -397,7 +397,7 @@ int main(int argc, char **argv) {
     rotate(&argc, &argv, NULL);
     const size_t SEED = 1234;
     const size_t UNIQUE_CHAR_COUNT = 8;
-    const size_t RUN_COUNT = 5;
+    const size_t RUN_COUNT = 3;
 
     SolverType solver_type;
     const std::string solver_type_str = std::string(rotate(&argc, &argv, "Missing solver type argument"));
@@ -426,14 +426,11 @@ int main(int argc, char **argv) {
     } else { assert(false); }
 
     std::mt19937 rng(SEED);
-    std::vector<std::pair<std::string, std::string>> V;
-    for (size_t i = 0; i < RUN_COUNT; i++) {
-        std::string s1 = generate_string(rng, UNIQUE_CHAR_COUNT, string_length);
-        std::string s2 = generate_string(rng, UNIQUE_CHAR_COUNT, string_length);
-        V.push_back({std::move(s1), std::move(s2)});
-    }
+    std::string s1 = generate_string(rng, UNIQUE_CHAR_COUNT, string_length);
+    std::string s2 = generate_string(rng, UNIQUE_CHAR_COUNT, string_length);
     std::cout << solver_info << " Len=" << string_length << " Seed=" << SEED << " CharCount=" << UNIQUE_CHAR_COUNT << '\n';
-    for (auto &[s1, s2] : V) {
+    std::cout.flush();
+    for (size_t i = 0; i < RUN_COUNT; i++) {
         auto result = solver->solve(s1, s2);
         std::cout <<
             "LCS: " << std::setw(7) << result.length <<
