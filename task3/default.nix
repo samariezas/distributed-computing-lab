@@ -17,6 +17,8 @@ pkgs.stdenv.mkDerivation {
         lithuanian
         metafont
         hyphen-lithuanian
+        makecell
+        framed
         algorithms
         algorithmicx
         algpseudocodex;

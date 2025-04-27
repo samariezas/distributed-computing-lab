@@ -1,0 +1,134 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage[L7x,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english, lithuanian]{babel}
+\usepackage{makecell}
+\usepackage{tikz}
+\usepackage{caption}
+\usepackage{amsmath}
+\usetikzlibrary{positioning}
+
+\title{Lygiagretusis LCS algoritmas}
+\author{Joris Pevcevičius}
+
+\usepackage{framed,color,verbatim}
+\definecolor{shadecolor}{rgb}{.9, .9, .9}
+
+\newenvironment{code}%
+   {\snugshade\verbatim}%
+   {\endverbatim\endsnugshade}
+
+\begin{document}
+\captionsetup{labelfont=bf}
+\maketitle
+
+\section{Problemos formulavimas}
+Turint dvi simbolių sekas $X = x_1, x_2, \dots, x_m$ ir $Y = y_1, y_2, \dots, y_n$, \textit{Ilgiausio Bendro Posekio} (angl. \textit{Longest Common Subsequence, LCS}) problema reikalauja surasti ilgiausią seką $Z = z_1, z_2, \dots, z_k$ tokią, kad $Z$ yra $X$ ir $Y$ posekis. Seka $Z$ yra sekos $Y$ posekis, jeigu egzistuoja griežtai didėjanti indeksų seka $i_1, i_2, \dots, i_k$ tokia, kad $z_1 = x_{i_1}, z_2 = x_{i_2}, \dots, z_k = x_{i_k}$. Algoritmo rezultatas yra ilgiausias įmanomas posekio ilgis $k$.
+
+\section{Lygiagretusis algoritmas}
+
+\subsection{Dinaminio programavimo sprendimas}
+LCS uždavinys gali būti sprendžiamas pasinaudojant dinaminio programavimo algoritmu per $O(mn)$, kur $m$ ir $n$ yra duotų sekų $X$ ir $Y$ ilgiai.
+
+Sukuriama dvimatė lentelė $C$ su matmenimis $(m+1) \times (n+1)$, kur $C[i][j]$ žymi ilgiausio bendro posekio ilgį naudojant pirmus $i$ simbolių iš sekos $X$ ir pirmuosius $j$ simbolių iš sekos $Y$.
+
+Lentelė $C$ pildoma tokiu būdu:
+\[
+    C[i][j] = 
+    \begin{cases}
+    0, & \text{jei } i = 0 \text{ arba } j = 0, \\
+        C[i-1][j-1] + 1, & \text{jei } i \neq 0 \text{ ir } j \neq 0 \text{ ir } x_i = y_j, \\
+    \max(C[i-1][j], C[i][j-1]), & \text{kitu atveju}.
+    \end{cases}
+\]
+
+Matome, kad $C[i][j]$ priklauso tik nuo $C[i-1][j], C[i][j-1]$ ir $C[i-1][j-1]$ reikšmių.
+
+Užpildžius visą lentelę, ilgiausio bendro posekio ilgis bus ląstelėje $C[m][n]$. Posekio turinys gali būti atstatomas atsekant sprendimų eigą atgal nuo $C[m][n]$.
+
+\subsection{Algoritmo išlygiagretinimas}
+Norint išlygiagretinti algoritmą, matricą $C$ skaidome į kvadratinius blokus. Šių blokų dydį pažymėsime $b$ ir vadinsime grūdo dydžiu. Kiekviena gija blokus skaičiuos iš eilės, iš viršaus į apačią. Apskaičiavus paskutinį bloką gija pratęs skaičiavimus kitame laisvame stulpelyje, vėl pradedant nuo viršaus. Baigus skaičiuoti kiekvieną bloką gija privalo praeiti pro barjerą.
+
+Skaičiuojant LCS dviem simbolių eilutėm, kur $|X| = |Y| = 6$, grūdo dydis $b = 2$, ir naudojamų gijų skaičius $n = 4$, skaičiavimų seka atrodys taip:
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \definecolor{lightblue}{RGB}{173,216,230}
+    \definecolor{lightgreen}{RGB}{144,238,144}
+    \definecolor{lightyellow}{RGB}{255,255,153}
+    \definecolor{lightpink}{RGB}{255,182,193}
+
+    \foreach \x in {0,1,...,5} {
+        \fill[lightblue]    (0,2*\x) rectangle  (2,2*\x+2);
+        \fill[lightgreen]   (2,2*\x) rectangle  (4,2*\x+2);
+        \fill[lightyellow]  (4,2*\x) rectangle  (6,2*\x+2);
+        \fill[lightpink]    (6,2*\x) rectangle  (8,2*\x+2);
+        \fill[lightblue]    (8,2*\x) rectangle  (10,2*\x+2);
+        \fill[lightgreen]   (10,2*\x) rectangle (12,2*\x+2);
+    }
+    
+    % bold squares
+    \foreach \x in {0,1,...,5} {
+        \foreach \y in {0,1,...,5} {
+            \draw[line width=1mm] (2*\x,2*\y) rectangle (2*\x+2,2*\y+2);
+        }
+    }
+
+    % thin grid
+    \draw[step=1cm,very thin] (0,0) grid (12,12);
+    
+    % numbers
+    \foreach \x in {1,2,...,6} {
+        \node at (1,13-2*\x) {\LARGE \textbf{\x}};
+    }
+    \foreach \x in {2,3,...,7} {
+        \node at (3,15-2*\x) {\LARGE \textbf{\x}};
+    }
+    \foreach \x in {3,4,...,8} {
+        \node at (5,17-2*\x) {\LARGE \textbf{\x}};
+    }
+    \foreach \x in {4,5,...,9} {
+        \node at (7,19-2*\x) {\LARGE \textbf{\x}};
+    }
+    \foreach \x in {7,8,...,12} {
+        \node at (9,25-2*\x) {\LARGE \textbf{\x}};
+    }
+    \foreach \x in {8,9,...,13} {
+        \node at (11,27-2*\x) {\LARGE \textbf{\x}};
+    }
+\end{tikzpicture}
+    \captionof{figure}{išlygiagretinimo diagrama. Spalvos žymi skirtingas gijas (žydra - gija 1, žalia - gija 2, geltona - gija 3, rausva - gija 4), o skaičiai - laikus, kuriais atliekami skaičiavimai. Jeigu du blokai turi tą patį skaičių centre, vadinasi jie skaičiuojami vienu metu.}
+\end{center}
+
+Matome, kad dalį laiko dirbs ne visos gijos, kadangi $i$-toji gija pradės anksčiau ir baigs anksčiau negu $j$-toji gija, kur $i < j$. Jeigu blokų skaičius nesidalina iš gijų skaičiaus, taip pat didėja prastovų laikas, kadangi paskutiniuose stulpeliuose dirbs tik dalis gijų.
+
+\section{Vykdymo aplinka}
+
+Eksperimentui buvo naudojamas MIF HPC klasterio main telkinys su 48 branduoliais. Programinį kodą sudaro vienas C++ failas, kuris gali būti sukompiliuotas šia komanda:
+
+\begin{code}
+g++ -fopenmp -Wall -O3 main.cpp -o task3
+\end{code}
+
+Derinimo režimu galima sukompiliuoti naudojant komandą:
+\begin{code}
+g++ -fopenmp -Wall -DDEBUG_MODE -O3 main.cpp -o task3
+\end{code}
+
+Klasteryje galima paleisti su šiomis komandomis:
+\begin{code}
+g++ -fopenmp -Wall -O3 main.cpp -o task3
+
+# vienos gijos
+sbatch -p main -N1 -n1 ./run.sh serial $STR_LENGTH
+
+# daug gijų
+sbatch -p main -N1 -n$THREAD_COUNT ./run.sh parallel \\
+    $STR_LENGTH $THREAD_COUNT $BATCH_SIZE
+\end{code}
+
+\section{Eksperimentinio tyrimo rezultatai}
+
+\section{Išvados}
+\end{document}
