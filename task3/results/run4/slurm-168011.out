@@ -1,0 +1,396 @@
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=64 Len=256 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085185 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=128 Len=256 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085188 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=256 Len=256 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085191 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=512 Len=256 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085194 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=1024 Len=256 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085197 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=2048 Len=256 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085200 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=4096 Len=256 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085203 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=8192 Len=256 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085206 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=64 Len=512 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085209 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=128 Len=512 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085212 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=256 Len=512 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085215 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=512 Len=512 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085218 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=1024 Len=512 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085221 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=2048 Len=512 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085307 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=4096 Len=512 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085310 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=8192 Len=512 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085313 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=64 Len=1024 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085316 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=128 Len=1024 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085319 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=256 Len=1024 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085322 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=512 Len=1024 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085325 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=1024 Len=1024 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085328 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=2048 Len=1024 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085331 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=4096 Len=1024 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085334 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=8192 Len=1024 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085337 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=64 Len=2048 Seed=1234 CharCount=8
+LCS:    1046 Time: 0.003109081
+LCS:    1046 Time: 0.002459246
+LCS:    1046 Time: 0.002413709
+LCS:    1046 Time: 0.002422850
+LCS:    1046 Time: 0.001916735
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=128 Len=2048 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085366 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=256 Len=2048 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085369 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=512 Len=2048 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085372 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=1024 Len=2048 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085375 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=2048 Len=2048 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085380 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=4096 Len=2048 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085383 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=8192 Len=2048 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085386 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=64 Len=4096 Seed=1234 CharCount=8
+LCS:    2102 Time: 0.007971397
+LCS:    2102 Time: 0.005551615
+LCS:    2102 Time: 0.005296461
+LCS:    2102 Time: 0.004975124
+LCS:    2102 Time: 0.005504088
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=128 Len=4096 Seed=1234 CharCount=8
+LCS:    2102 Time: 0.009187499
+LCS:    2102 Time: 0.007566118
+LCS:    2102 Time: 0.006579343
+LCS:    2102 Time: 0.006368155
+LCS:    2102 Time: 0.006374608
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=256 Len=4096 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085465 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=512 Len=4096 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085468 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=1024 Len=4096 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085471 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=2048 Len=4096 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085474 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=4096 Len=4096 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085477 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=8192 Len=4096 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085498 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=64 Len=8192 Seed=1234 CharCount=8
+LCS:    4217 Time: 0.025438514
+LCS:    4217 Time: 0.022465457
+LCS:    4217 Time: 0.022470377
+LCS:    4217 Time: 0.022429874
+LCS:    4217 Time: 0.022501468
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=128 Len=8192 Seed=1234 CharCount=8
+LCS:    4217 Time: 0.027606824
+LCS:    4217 Time: 0.025071954
+LCS:    4217 Time: 0.025013580
+LCS:    4217 Time: 0.025078303
+LCS:    4217 Time: 0.025083157
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=256 Len=8192 Seed=1234 CharCount=8
+LCS:    4217 Time: 0.030948110
+LCS:    4217 Time: 0.027334565
+LCS:    4217 Time: 0.027304723
+LCS:    4217 Time: 0.027403108
+LCS:    4217 Time: 0.027416520
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=512 Len=8192 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085579 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=1024 Len=8192 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085582 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=2048 Len=8192 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085585 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=4096 Len=8192 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085588 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=8192 Len=8192 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085657 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=64 Len=16384 Seed=1234 CharCount=8
+LCS:    8420 Time: 0.091421681
+LCS:    8420 Time: 0.089090999
+LCS:    8420 Time: 0.089036774
+LCS:    8420 Time: 0.089055665
+LCS:    8420 Time: 0.089301178
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=128 Len=16384 Seed=1234 CharCount=8
+LCS:    8420 Time: 0.110873073
+LCS:    8420 Time: 0.108676236
+LCS:    8420 Time: 0.108583830
+LCS:    8420 Time: 0.108606560
+LCS:    8420 Time: 0.108653187
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=256 Len=16384 Seed=1234 CharCount=8
+LCS:    8420 Time: 0.110410263
+LCS:    8420 Time: 0.107156995
+LCS:    8420 Time: 0.107154071
+LCS:    8420 Time: 0.107228462
+LCS:    8420 Time: 0.107150801
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=512 Len=16384 Seed=1234 CharCount=8
+LCS:    8420 Time: 0.107912245
+LCS:    8420 Time: 0.101466666
+LCS:    8420 Time: 0.101524795
+LCS:    8420 Time: 0.101376562
+LCS:    8420 Time: 0.101579054
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=1024 Len=16384 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085785 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=2048 Len=16384 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085788 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=4096 Len=16384 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085791 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=8192 Len=16384 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085818 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=64 Len=32768 Seed=1234 CharCount=8
+LCS:   16832 Time: 0.385800230
+LCS:   16832 Time: 0.383098892
+LCS:   16832 Time: 0.400967436
+LCS:   16832 Time: 0.319461449
+LCS:   16832 Time: 0.317406738
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=128 Len=32768 Seed=1234 CharCount=8
+LCS:   16832 Time: 0.455244206
+LCS:   16832 Time: 0.453429687
+LCS:   16832 Time: 0.463032618
+LCS:   16832 Time: 0.412135428
+LCS:   16832 Time: 0.442431997
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=256 Len=32768 Seed=1234 CharCount=8
+LCS:   16832 Time: 0.431483386
+LCS:   16832 Time: 0.428180096
+LCS:   16832 Time: 0.461400315
+LCS:   16832 Time: 0.412473300
+LCS:   16832 Time: 0.459168384
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=512 Len=32768 Seed=1234 CharCount=8
+LCS:   16832 Time: 0.388536093
+LCS:   16832 Time: 0.380886915
+LCS:   16832 Time: 0.383147036
+LCS:   16832 Time: 0.384011784
+LCS:   16832 Time: 0.384087510
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=1024 Len=32768 Seed=1234 CharCount=8
+LCS:   16832 Time: 0.386647061
+LCS:   16832 Time: 0.378614659
+LCS:   16832 Time: 0.379784367
+LCS:   16832 Time: 0.378772633
+LCS:   16832 Time: 0.378566275
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=2048 Len=32768 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085953 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=4096 Len=32768 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085987 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=8192 Len=32768 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1085991 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=64 Len=65536 Seed=1234 CharCount=8
+LCS:   33673 Time: 1.645719673
+LCS:   33673 Time: 1.493591242
+LCS:   33673 Time: 1.197713679
+LCS:   33673 Time: 1.021448939
+LCS:   33673 Time: 0.972502695
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=128 Len=65536 Seed=1234 CharCount=8
+LCS:   33673 Time: 2.020413506
+LCS:   33673 Time: 0.999449803
+LCS:   33673 Time: 0.995258368
+LCS:   33673 Time: 1.008530503
+LCS:   33673 Time: 0.995067488
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=256 Len=65536 Seed=1234 CharCount=8
+LCS:   33673 Time: 1.734734180
+LCS:   33673 Time: 1.746776358
+LCS:   33673 Time: 1.601628832
+LCS:   33673 Time: 1.590917247
+LCS:   33673 Time: 1.402098830
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=512 Len=65536 Seed=1234 CharCount=8
+LCS:   33673 Time: 1.636661386
+LCS:   33673 Time: 1.630906132
+LCS:   33673 Time: 1.629782111
+LCS:   33673 Time: 1.631067057
+LCS:   33673 Time: 1.630863762
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=1024 Len=65536 Seed=1234 CharCount=8
+LCS:   33673 Time: 1.552844213
+LCS:   33673 Time: 1.948932584
+LCS:   33673 Time: 1.548014644
+LCS:   33673 Time: 1.425881330
+LCS:   33673 Time: 1.488251797
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=2048 Len=65536 Seed=1234 CharCount=8
+LCS:   33673 Time: 1.651066898
+LCS:   33673 Time: 1.638179079
+LCS:   33673 Time: 2.182329928
+LCS:   33673 Time: 2.088821200
+LCS:   33673 Time: 1.623828168
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=4096 Len=65536 Seed=1234 CharCount=8
+task3: main.cpp:270: virtual execution_result ParallelLcsSolver::solve(const string&, const string&): Assertion `max_allowed_threads >= thread_count' failed.
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1086484 Aborted                 ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1086515 Killed                  ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=64 Len=131072 Seed=1234 CharCount=8
+LCS:   67423 Time: 5.298630671
+LCS:   67423 Time: 4.299993601
+LCS:   67423 Time: 4.164813145
+LCS:   67423 Time: 4.126355148
+LCS:   67423 Time: 4.100248083
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=128 Len=131072 Seed=1234 CharCount=8
+LCS:   67423 Time: 7.279013072
+LCS:   67423 Time: 5.629861790
+LCS:   67423 Time: 4.650850655
+LCS:   67423 Time: 4.057163332
+LCS:   67423 Time: 4.055702064
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=256 Len=131072 Seed=1234 CharCount=8
+LCS:   67423 Time: 7.416384947
+LCS:   67423 Time: 7.413148183
+LCS:   67423 Time: 7.533775098
+LCS:   67423 Time: 6.961156009
+LCS:   67423 Time: 6.411934467
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=512 Len=131072 Seed=1234 CharCount=8
+LCS:   67423 Time: 7.120515695
+LCS:   67423 Time: 6.264070637
+LCS:   67423 Time: 6.165601735
+LCS:   67423 Time: 5.969150646
+LCS:   67423 Time: 5.581989623
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=1024 Len=131072 Seed=1234 CharCount=8
+LCS:   67423 Time: 7.168669289
+LCS:   67423 Time: 7.145325489
+LCS:   67423 Time: 7.145239930
+LCS:   67423 Time: 7.147411084
+LCS:   67423 Time: 7.143628511
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+Parallel Threads=24 BatchSize=2048 Len=131072 Seed=1234 CharCount=8
+LCS:   67423 Time: 6.827171752
+LCS:   67423 Time: 6.829091061
+LCS:   67423 Time: 6.821646088
+LCS:   67423 Time: 6.835315476
+LCS:   67423 Time: 6.827131612
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1087252 Killed                  ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+Binary checksum: 5c63e526c7aa23b4089f7e4ca5a8396509a3ba89
+/var/lib/slurm-llnl/slurmd/job168011/slurm_script: line 17: 1087315 Killed                  ./task3 ${TYPE} ${STR_LENGTH} ${THREAD_COUNT} ${BATCH_SIZE}
+slurmstepd-node-04: error: Detected 3 oom_kill events in StepId=168011.batch. Some of the step tasks have been OOM Killed.
