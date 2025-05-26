@@ -5,6 +5,7 @@ pkgs.stdenv.mkDerivation {
   src = ./.;
   buildInputs = with pkgs; [
     gnuplot
+    mpi
     # tex pkgs
     (texlive.combine {
       inherit (texlive)

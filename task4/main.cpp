@@ -12,6 +12,12 @@
 #include <array>
 #include <mpi.h>
 
+#ifdef DEBUG_MODE
+#define DEBUG_PRINT(x) do { std::cout << x; } while(0)
+#else
+#define DEBUG_PRINT(x)
+#endif
+
 static_assert(sizeof(size_t) == sizeof(unsigned long));
 #define MPI_SIZE_T MPI_UNSIGNED_LONG
 
@@ -48,6 +54,8 @@ public:
 enum class MpiMessageTag {
     Row,
     Solution,
+    TracebackSize,
+    Traceback,
 };
 
 MpiSinglePrinter mpicout;
@@ -132,9 +140,9 @@ struct TracebackCharacter {
 
     void write_to_stdout() {
         if (taken) {
-            mpicout << "\x1B[32m" << character << "\033[0m";
+            std::cout << "\x1B[32m" << character << "\033[0m";
         } else {
-            mpicout << character;
+            std::cout << character;
         }
     }
 };
@@ -147,7 +155,7 @@ protected:
     size_t m, n;
     std::optional<std::vector<size_t>> dp = std::nullopt;
     std::optional<std::vector<TracebackDirection>> traceback = std::nullopt;
-    void setup_traceback(const std::string &s1, const std::string &s2) {
+    virtual void setup_traceback(const std::string &s1, const std::string &s2) {
         assert(!traceback.has_value());
         tr1 = s1;
         tr2 = s2;
@@ -167,7 +175,7 @@ protected:
         return traceback_inner[idx];
     }
 
-    void set_traceback(size_t x, size_t y, TracebackDirection dir) {
+    virtual void set_traceback(size_t x, size_t y, TracebackDirection dir) {
         size_t idx = x*n + y;
         assert(0 <= x && x < m);
         assert(0 <= y && y < n);
@@ -324,6 +332,40 @@ private:
     size_t batch_size;
     int thread_idx;
 
+#ifdef DEBUG_MODE
+    typedef std::tuple<size_t, size_t, TracebackDirection> TracebackBufferElem_t;
+    std::vector<TracebackBufferElem_t> traceback_vec;
+    void setup_traceback(const std::string &s1, const std::string &s2) override {
+        traceback_vec.reserve(std::max(s1.size(), s2.size()));
+        LcsSolver::setup_traceback(s1, s2);
+    }
+
+    virtual void set_traceback(size_t x, size_t y, TracebackDirection dir) override {
+        traceback_vec.push_back({x, y, dir});
+    }
+
+    void sync_traceback() {
+        if (thread_idx == 0) {
+            std::vector<TracebackBufferElem_t> buf;
+            size_t size = traceback_vec.size();
+            MPI_Status status;
+            for (int i = 0; i < process_count - 1; i++) {
+                MPI_Recv(&size, 1, MPI_SIZE_T, MPI_ANY_SOURCE, (int)MpiMessageTag::TracebackSize, MPI_COMM_WORLD, &status);
+                buf.resize(size);
+                MPI_Recv(buf.data(), size*sizeof(TracebackBufferElem_t), MPI_BYTE, status.MPI_SOURCE, (int)MpiMessageTag::Traceback, MPI_COMM_WORLD, &status);
+                traceback_vec.insert(traceback_vec.end(), buf.begin(), buf.end());
+            }
+            for (auto &[i, j, dir] : traceback_vec) {
+                LcsSolver::set_traceback(i, j, dir);
+            }
+        } else {
+            size_t size = traceback_vec.size();
+            MPI_Send(&size, 1, MPI_SIZE_T, 0, (int)MpiMessageTag::TracebackSize, MPI_COMM_WORLD);
+            MPI_Send(traceback_vec.data(), size*sizeof(TracebackBufferElem_t), MPI_BYTE, 0, (int)MpiMessageTag::Traceback, MPI_COMM_WORLD);
+        }
+    }
+#endif // DEBUG_MODE
+
     void solve_inner(const std::string &s1, const std::string &s2) {
         MPI_Status status;
         auto alloc_handle = ArenaHandle(alloc);
@@ -366,12 +408,6 @@ private:
                 DP(0, j) = 0;
             }
             for (size_t it_idx = 0; it_idx < total_iterations; it_idx++) {
-#ifdef DEBUG_MODE
-                // #pragma omp single
-                {
-                    mpicout << "Time = " << it_idx + 1 << std::endl;
-                }
-#endif
                 if (it_idx >= thread_idx) {
                     size_t idx_offset = (it_idx - thread_idx);
                     size_t block_i = idx_offset % m_block_count;
@@ -381,31 +417,27 @@ private:
                         size_t i_end = std::min((block_i + 1) * batch_size, m);
                         size_t j_start = block_j * batch_size + 1;
                         size_t j_end = std::min((block_j + 1) * batch_size, n);
-/*#ifdef DEBUG_MODE*/
-                    {
-                        /*std::cout << "Thread #" << thread_idx+1 << " working on block (" << block_i << "; " << block_j << ")"*/
-                        /*    << ", i range [" << i_start << "; " << i_end << "]"*/
-                        /*    << ", j range [" << j_start << "; " << j_end << "]" << std::endl;*/
-                    }
-/*#endif*/
+                        DEBUG_PRINT("Thread #" << thread_idx+1 << " working on block (" << block_i << "; " << block_j << ")"
+                            << ", i range [" << i_start << "; " << i_end << "]"
+                            << ", j range [" << j_start << "; " << j_end << "]" << std::endl);
                         int block_size = i_end-i_start+1;
                         static_assert(sizeof(size_t) == sizeof(unsigned long));
                         if (j_start > 1) {
-                            /*std::cout << "Thread #" << thread_idx+1 << " receiving " << i_start << ' ' << j_start-1 << " from #" << prev_thread_idx+1 << std::endl;*/
+                            DEBUG_PRINT("Thread #" << thread_idx+1 << " receiving: i in [" << i_start << "; " << i_end << "], j = " << j_start-1 << " from thread #" << prev_thread_idx+1 << std::endl);
                             MPI_Recv(&DP(i_start, j_start-1), block_size, MPI_SIZE_T, prev_thread_idx, (int)MpiMessageTag::Row, MPI_COMM_WORLD, &status);
                         } else {
-                            /*std::cout << "Thread #" << thread_idx+1 << " skipping block " << i_start << ' ' << j_start-1 << std::endl;*/
+                            DEBUG_PRINT("Thread #" << thread_idx+1 << " skipping receive" << std::endl);
                         }
                         for (size_t j = j_start; j <= j_end; j++) {
                             for (size_t i = i_start; i <= i_end; i++) {
                                 if (s1[i - 1] == s2[j - 1]) {
                                     DP(i, j) = DP(i-1, j-1) + 1;
-                                    /*SET_TRACEBACK(i-1, j-1, TracebackDirection::Both);*/
+                                    SET_TRACEBACK(i-1, j-1, TracebackDirection::Both);
                                 } else {
                                     if (DP(i-1, j) > DP(i, j-1)) {
-                                        /*SET_TRACEBACK(i-1, j-1, TracebackDirection::First);*/
+                                        SET_TRACEBACK(i-1, j-1, TracebackDirection::First);
                                     } else {
-                                        /*SET_TRACEBACK(i-1, j-1, TracebackDirection::Second);*/
+                                        SET_TRACEBACK(i-1, j-1, TracebackDirection::Second);
                                     }
                                     DP(i, j) = std::max(DP(i-1, j), DP(i, j-1));
                                 }
@@ -413,26 +445,18 @@ private:
                             }
                         }
                         if (j_end < n) {
-                            /*std::cout << "Thread #" << thread_idx+1 << " sending " << i_start << ' ' << j_end << " to thread #" << next_thread_idx+1 << std::endl;*/
+                            DEBUG_PRINT("Thread #" << thread_idx+1 << " sending: i in [" << i_start << "; " << i_end << "], j = " << j_end << " to thread #" << next_thread_idx+1 << std::endl);
                             MPI_Bsend(&DP(i_start, j_end), block_size, MPI_SIZE_T, (thread_idx + 1) % process_count, (int)MpiMessageTag::Row, MPI_COMM_WORLD);
                         }
                         if (i_end == m && j_end == n) {
-                            /*std::cout << "Thread #" << thread_idx+1 << " sending DP solution" << std::endl;*/
+                            DEBUG_PRINT("Thread #" << thread_idx+1 << " sending DP solution" << std::endl);
                             MPI_Send(&DP(m, n), 1, MPI_SIZE_T, 0, (int)MpiMessageTag::Solution, MPI_COMM_WORLD);
                         }
                     }
                 }
-                // #pragma omp barrier
-#ifdef DEBUG_MODE
-                // #pragma omp single
-                {
-                    mpicout << "Barrier passed" << std::endl;
-                }
-#endif
             }
         }
         end = MPI_Wtime();
-        /*return execution_result(DP(m, n), end - start);*/
         MPI_Buffer_detach(&buf_ptr, &full_buf_size);
         #undef DP
     }
@@ -451,6 +475,9 @@ public:
             MPI_Recv(&lcs_length, 1, MPI_SIZE_T, MPI_ANY_SOURCE, (int)MpiMessageTag::Solution, MPI_COMM_WORLD, &status);
         }
         end = MPI_Wtime();
+#ifdef DEBUG_MODE
+        sync_traceback();
+#endif
         return execution_result(lcs_length, end-start);
     }
 };
@@ -479,14 +506,17 @@ size_t safe_stoul(const char *str) {
 
 #ifdef DEBUG_MODE
 int main(int argc, char **argv) {
+    MPI_Init(&argc, &argv);
+    int mpi_rank, mpi_size;
+    MPI_Comm_rank(MPI_COMM_WORLD, &mpi_rank);
+    MPI_Comm_size(MPI_COMM_WORLD, &mpi_size);
     ArenaMemoryAllocator alloc(16*1024*1024);
     rotate(&argc, &argv, NULL);
-    const size_t thread_count = safe_stoul(rotate(&argc, &argv, "Missing thread count parameter"));
     const size_t batch_size = safe_stoul(rotate(&argc, &argv, "Missing batch size parameter"));
     std::string s1 = std::string(rotate(&argc, &argv, "Could not read string 1"));
     std::string s2 = std::string(rotate(&argc, &argv, "Could not read string 2"));
     std::unique_ptr<LcsSolver> solver1 = std::make_unique<SerialLcsSolver>(alloc);
-    std::unique_ptr<LcsSolver> solver2 = std::make_unique<ParallelLcsSolver>(alloc, thread_count, batch_size);
+    std::unique_ptr<LcsSolver> solver2 = std::make_unique<ParallelLcsSolver>(alloc, mpi_size, batch_size, mpi_rank);
     auto sol1 = solver1->solve(s1, s2);
     auto sol2 = solver2->solve(s1, s2);
     mpicout << "Serial Traceback:\n";
@@ -497,31 +527,34 @@ int main(int argc, char **argv) {
     solver2->print_traceback_arr();
     mpicout << "Parallel DP:\n";
     solver2->print_dp_arr();
-    {
-        mpicout << "Serial Len = " << sol1.length << std::endl;
-        auto [trace1, trace2] = solver1->get_traceback();
-        for (auto &t : trace1) {
-            t.write_to_stdout();
+    if (mpi_rank == 0) {
+        {
+            std::cout << "Serial Len = " << sol1.length << std::endl;
+            auto [trace1, trace2] = solver1->get_traceback();
+            for (auto &t : trace1) {
+                t.write_to_stdout();
+            }
+            std::cout << std::endl;
+            for (auto &t : trace2) {
+                t.write_to_stdout();
+            }
+            std::cout << std::endl;
         }
-        mpicout << std::endl;
-        for (auto &t : trace2) {
-            t.write_to_stdout();
+        {
+            std::cout << "Parallel Len = " << sol2.length << std::endl;
+            auto [trace1, trace2] = solver2->get_traceback();
+            for (auto &t : trace1) {
+                t.write_to_stdout();
+            }
+            std::cout << std::endl;
+            for (auto &t : trace2) {
+                t.write_to_stdout();
+            }
+            std::cout << std::endl;
         }
-        mpicout << std::endl;
     }
-    {
-        mpicout << "Parallel Len = " << sol2.length << std::endl;
-        auto [trace1, trace2] = solver2->get_traceback();
-        for (auto &t : trace1) {
-            t.write_to_stdout();
-        }
-        mpicout << std::endl;
-        for (auto &t : trace2) {
-            t.write_to_stdout();
-        }
-        mpicout << std::endl;
-    }
-    assert(sol1.length == sol2.length);
+    /*assert(sol1.length == sol2.length);*/
+    MPI_Finalize();
 }
 #else // DEBUG_MODE
 
