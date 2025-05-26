@@ -46,7 +46,6 @@ public:
 };
 
 enum class MpiMessageTag {
-    RowHeader,
     Row,
     Solution,
 };
@@ -319,75 +318,11 @@ public:
     }
 };
 
-struct __attribute__((packed)) RowHeader_t {
-    size_t i_start;
-    size_t i_end;
-    size_t j;
-};
-
-#define HEADER_SIZE (sizeof(RowHeader_t) / sizeof(size_t))
-static_assert(sizeof(RowHeader_t) % sizeof(size_t) == 0);
-
-struct Buffer {
-    size_t _data[1];
-
-    int get_size() {
-        return i_end()-i_start() + 1;
-    }
-
-    size_t& i_start() {
-        return _data[0];
-    }
-
-    size_t& i_end() {
-        return _data[1];
-    }
-
-    size_t& j() {
-        return _data[2];
-    }
-    
-    size_t* data() {
-        return _data + 3;
-    }
-};
-
 class ParallelLcsSolver : public LcsSolver {
 private:
     int process_count;
     size_t batch_size;
     int thread_idx;
-
-    int get_prev_thread_idx() const {
-        return (thread_idx > 0) ? (thread_idx-1) : (process_count-1);
-    }
-
-    int get_next_thread_idx() const {
-        return (thread_idx+1) % process_count;
-    }
-
-    void transmit_buffer(const Buffer &buf) {
-        std::cout << "Thread #" << thread_idx+1 << " sending data to #" << get_next_thread_idx()+1 << std::endl;
-        MPI_Send(buf._data, batch_size + HEADER_SIZE, MPI_SIZE_T, get_next_thread_idx(), (int)MpiMessageTag::Row, MPI_COMM_WORLD);
-        std::cout << "Thread #" << thread_idx+1 << " sent data" << std::endl;
-    }
-
-    void receive_buffer(Buffer &buf) {
-        MPI_Status status;
-        std::cout << "Thread #" << thread_idx+1 << " receiving data from #" << get_prev_thread_idx()+1 << std::endl;
-        MPI_Recv(buf._data, batch_size + HEADER_SIZE, MPI_SIZE_T, get_prev_thread_idx(), (int)MpiMessageTag::Row, MPI_COMM_WORLD, &status);
-        std::cout << "Thread #" << thread_idx+1 << " received data" << std::endl;
-    }
-
-    void exchange_buffers(const Buffer &tx_buf, Buffer &rx_buf) {
-        MPI_Status status;
-
-        std::cout << "Thread #" << thread_idx+1 << " exchanging data" << std::endl;
-        MPI_Sendrecv(tx_buf._data, batch_size + HEADER_SIZE, MPI_SIZE_T, get_next_thread_idx(), (int)MpiMessageTag::Row,
-                     rx_buf._data, batch_size + HEADER_SIZE, MPI_SIZE_T, get_prev_thread_idx(), (int)MpiMessageTag::Row,
-                     MPI_COMM_WORLD, &status);
-        std::cout << "Thread #" << thread_idx+1 << " done exchanging data" << std::endl;
-    }
 
     void solve_inner(const std::string &s1, const std::string &s2) {
         MPI_Status status;
@@ -413,12 +348,12 @@ private:
         size_t total_iterations = total_stripes * n_block_count + final_block_thread_idx;
         int prev_thread_idx = (thread_idx > 0) ? (thread_idx-1) : (process_count-1);
         int next_thread_idx = (thread_idx+1) % process_count;
-        std::optional<MPI_Request> request;
-        std::unique_ptr<size_t[]> tx_buffer_data = std::make_unique<size_t[]>(HEADER_SIZE + batch_size);
-        std::unique_ptr<size_t[]> rx_buffer_data = std::make_unique<size_t[]>(HEADER_SIZE + batch_size);
-        Buffer *tx_buffer = (Buffer*)tx_buffer_data.get(), *rx_buffer = (Buffer*)rx_buffer_data.get();
-        bool has_transmit = false;
-        int blocks_to_receive = 0;
+
+        size_t bsize = 4 * std::max(n, m) * sizeof(size_t);
+        std::unique_ptr<size_t[]> buf = std::make_unique<size_t[]>(bsize);
+        size_t *buf_ptr = buf.get();
+        int full_buf_size = sizeof(size_t) * bsize;
+        MPI_Buffer_attach(buf_ptr, full_buf_size);
 
         double start, end;
         start = MPI_Wtime();
@@ -454,28 +389,12 @@ private:
                     }
 /*#endif*/
                         int block_size = i_end-i_start+1;
-                        bool has_recv = block_j >= 1 || block_i >= process_count;
-                        std::cout << "Thread #" << thread_idx+1 << " with " << block_i << ' ' << block_j << std::boolalpha << ' ' << has_recv << ' ' << has_transmit << std::endl;
-                        if (has_transmit && has_recv) {
-                            exchange_buffers(*tx_buffer, *rx_buffer);
-                            has_transmit = false;
-                        } else if (has_transmit) {
-                            transmit_buffer(*tx_buffer);
-                            /*std::cout << "Thread #" << thread_idx+1 << " receiving header from #" << prev_thread_idx+1 << std::endl;*/
-                            /*RowHeader_t header;*/
-                            /*MPI_Recv(&header, sizeof(RowHeader_t) / sizeof(size_t), MPI_SIZE_T, prev_thread_idx, (int)MpiMessageTag::RowHeader, MPI_COMM_WORLD, &status);*/
-                            /*std::cout << "Thread #" << thread_idx+1 << " receiving " << header.i_start << ' ' << header.i_end << " with j=" << header.j << " from #" << prev_thread_idx+1 << std::endl;*/
-                            /*MPI_Recv(&DP(header.i_start, header.j), header.i_end-header.i_start+1, MPI_SIZE_T, prev_thread_idx, (int)MpiMessageTag::Row, MPI_COMM_WORLD, &status);*/
-                            has_transmit = false;
-                        } else if (has_recv) {
-                            receive_buffer(*rx_buffer);
+                        static_assert(sizeof(size_t) == sizeof(unsigned long));
+                        if (j_start > 1) {
+                            /*std::cout << "Thread #" << thread_idx+1 << " receiving " << i_start << ' ' << j_start-1 << " from #" << prev_thread_idx+1 << std::endl;*/
+                            MPI_Recv(&DP(i_start, j_start-1), block_size, MPI_SIZE_T, prev_thread_idx, (int)MpiMessageTag::Row, MPI_COMM_WORLD, &status);
                         } else {
                             /*std::cout << "Thread #" << thread_idx+1 << " skipping block " << i_start << ' ' << j_start-1 << std::endl;*/
-                        }
-                        if (has_recv) {
-                            for (size_t i = rx_buffer->i_start(); i <= rx_buffer->i_end(); i++) {
-                                DP(i, rx_buffer->j()) = rx_buffer->data()[i-rx_buffer->i_start()];
-                            }
                         }
                         for (size_t j = j_start; j <= j_end; j++) {
                             for (size_t i = i_start; i <= i_end; i++) {
@@ -494,12 +413,8 @@ private:
                             }
                         }
                         if (j_end < n) {
-                            std::cout << "Thread #" << thread_idx+1 << " queue sending " << block_i << ' ' << block_j << " to thread #" << next_thread_idx+1 << std::endl;
-                            tx_buffer->i_start() = i_start;
-                            tx_buffer->i_end() = i_end;
-                            tx_buffer->j() = j_end;
-                            std::copy(&DP(i_start, j_end), &DP(i_end+1, j_end), tx_buffer->data());
-                            has_transmit = true;
+                            /*std::cout << "Thread #" << thread_idx+1 << " sending " << i_start << ' ' << j_end << " to thread #" << next_thread_idx+1 << std::endl;*/
+                            MPI_Bsend(&DP(i_start, j_end), block_size, MPI_SIZE_T, (thread_idx + 1) % process_count, (int)MpiMessageTag::Row, MPI_COMM_WORLD);
                         }
                         if (i_end == m && j_end == n) {
                             /*std::cout << "Thread #" << thread_idx+1 << " sending DP solution" << std::endl;*/
@@ -516,11 +431,9 @@ private:
 #endif
             }
         }
-        if (has_transmit) {
-            transmit_buffer(*tx_buffer);
-        }
         end = MPI_Wtime();
         /*return execution_result(DP(m, n), end - start);*/
+        MPI_Buffer_detach(&buf_ptr, &full_buf_size);
         #undef DP
     }
 
@@ -640,6 +553,14 @@ int main_wrapped(int argc, char **argv, int mpi_rank, int mpi_size) {
         solver_info = "Serial";
     } else if (solver_type == SolverType::Parallel) {
         const size_t batch_size = safe_stoul(rotate(&argc, &argv, "Missing batch size argument"));
+
+        size_t block_count = (string_length / batch_size) + (string_length % batch_size == 0 ? 0 : 1);
+        size_t max_allowed_threads = block_count;
+        if (max_allowed_threads < mpi_size) {
+            mpicout << "Too many threads, exiting" << std::endl;
+            return 1;
+        }
+
         const size_t expected_memory_usage = 4 * sizeof(size_t) * string_length * batch_size; // TODO: fix
         allocator = std::make_unique<ArenaMemoryAllocator>(expected_memory_usage);
         /*ParallelLcsSolver(ArenaMemoryAllocator &alloc, int process_count, size_t batch_size, int thread_idx) :*/
