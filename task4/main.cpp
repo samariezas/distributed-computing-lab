@@ -198,15 +198,6 @@ public:
         return this->dp.value().at(idx);
     }
 
-    void print_dp_arr(void) {
-        for (size_t i = 0; i < m; i++) {
-            for (size_t j = 0; j < n; j++) {
-                mpicout << std::setw(2) << get_dp(i+1, j+1) << ' ';
-            }
-            mpicout << std::endl;
-        }
-    }
-
     void print_traceback_arr(void) {
         for (size_t i = 0; i < m; i++) {
             for (size_t j = 0; j < n; j++) {
@@ -510,6 +501,10 @@ int main(int argc, char **argv) {
     int mpi_rank, mpi_size;
     MPI_Comm_rank(MPI_COMM_WORLD, &mpi_rank);
     MPI_Comm_size(MPI_COMM_WORLD, &mpi_size);
+    if (mpi_rank == 0) {
+        mpicout = MpiSinglePrinter(std::cout);
+        mpicerr = MpiSinglePrinter(std::cerr);
+    }
     ArenaMemoryAllocator alloc(16*1024*1024);
     rotate(&argc, &argv, NULL);
     const size_t batch_size = safe_stoul(rotate(&argc, &argv, "Missing batch size parameter"));
@@ -521,12 +516,8 @@ int main(int argc, char **argv) {
     auto sol2 = solver2->solve(s1, s2);
     mpicout << "Serial Traceback:\n";
     solver1->print_traceback_arr();
-    mpicout << "Serial DP:\n";
-    solver1->print_dp_arr();
     mpicout << "Parallel Traceback:\n";
     solver2->print_traceback_arr();
-    mpicout << "Parallel DP:\n";
-    solver2->print_dp_arr();
     if (mpi_rank == 0) {
         {
             std::cout << "Serial Len = " << sol1.length << std::endl;
