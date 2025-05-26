@@ -129,10 +129,10 @@ outloc = './pytex'
 
 subprocess.run(['gnuplot', '-persist'], input=generate_text('plot1.pdf',
         [
-            generate_threads(256, 16*1024),
-            generate_threads(256, 32*1024),
-            generate_threads(256, 64*1024),
-            generate_threads(256, 128*1024),
+            generate_threads(128, 16*1024),
+            generate_threads(128, 32*1024),
+            generate_threads(128, 64*1024),
+            generate_threads(128, 128*1024),
         ], titles=['16 384 simbolių', '32 768 simbolių', '65 536 simbolių', '131 072 simbolių'],
         keyloc='bottom right', outloc=outloc,
         xlabel='Branduolių skaičius', ylabel='Spartinimas'
