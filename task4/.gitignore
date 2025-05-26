@@ -1,2 +1,3 @@
 pytex/*.pdf
 main
+build/
