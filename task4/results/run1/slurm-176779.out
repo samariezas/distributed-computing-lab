@@ -1,0 +1,301 @@
+Skipping 16 256 64
+Skipping 16 256 128
+Skipping 16 256 256
+Skipping 16 256 512
+Skipping 16 256 1024
+Skipping 16 256 2048
+Skipping 16 256 4096
+Skipping 16 256 8192
+Skipping 16 512 64
+Skipping 16 512 128
+Skipping 16 512 256
+Skipping 16 512 512
+Skipping 16 512 1024
+Skipping 16 512 2048
+Skipping 16 512 4096
+Skipping 16 512 8192
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=64 Len=1024 Seed=1234 CharCount=8
+LCS:     516 Time: 0.000912756
+LCS:     516 Time: 0.000704003
+LCS:     516 Time: 0.000682687
+LCS:     516 Time: 0.000694758
+LCS:     516 Time: 0.000660332
+Skipping 16 1024 128
+Skipping 16 1024 256
+Skipping 16 1024 512
+Skipping 16 1024 1024
+Skipping 16 1024 2048
+Skipping 16 1024 4096
+Skipping 16 1024 8192
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=64 Len=2048 Seed=1234 CharCount=8
+LCS:    1046 Time: 0.002297009
+LCS:    1046 Time: 0.002039615
+LCS:    1046 Time: 0.001800603
+LCS:    1046 Time: 0.001259978
+LCS:    1046 Time: 0.000862002
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=128 Len=2048 Seed=1234 CharCount=8
+LCS:    1046 Time: 0.006724857
+LCS:    1046 Time: 0.001585778
+LCS:    1046 Time: 0.001312006
+LCS:    1046 Time: 0.001307684
+LCS:    1046 Time: 0.001330365
+Skipping 16 2048 256
+Skipping 16 2048 512
+Skipping 16 2048 1024
+Skipping 16 2048 2048
+Skipping 16 2048 4096
+Skipping 16 2048 8192
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=64 Len=4096 Seed=1234 CharCount=8
+LCS:    2102 Time: 0.011001716
+LCS:    2102 Time: 0.003716294
+LCS:    2102 Time: 0.003509955
+LCS:    2102 Time: 0.003099738
+LCS:    2102 Time: 0.003089313
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=128 Len=4096 Seed=1234 CharCount=8
+LCS:    2102 Time: 0.005148653
+LCS:    2102 Time: 0.004689766
+LCS:    2102 Time: 0.004221301
+LCS:    2102 Time: 0.004191290
+LCS:    2102 Time: 0.003991061
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=256 Len=4096 Seed=1234 CharCount=8
+LCS:    2102 Time: 0.006216420
+LCS:    2102 Time: 0.006022548
+LCS:    2102 Time: 0.005691460
+LCS:    2102 Time: 0.005687386
+LCS:    2102 Time: 0.005652250
+Skipping 16 4096 512
+Skipping 16 4096 1024
+Skipping 16 4096 2048
+Skipping 16 4096 4096
+Skipping 16 4096 8192
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=64 Len=8192 Seed=1234 CharCount=8
+LCS:    4217 Time: 0.016869130
+LCS:    4217 Time: 0.015648702
+LCS:    4217 Time: 0.015067050
+LCS:    4217 Time: 0.015032951
+LCS:    4217 Time: 0.014913249
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=128 Len=8192 Seed=1234 CharCount=8
+LCS:    4217 Time: 0.018020341
+LCS:    4217 Time: 0.017430483
+LCS:    4217 Time: 0.016877209
+LCS:    4217 Time: 0.016929143
+LCS:    4217 Time: 0.016664644
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=256 Len=8192 Seed=1234 CharCount=8
+LCS:    4217 Time: 0.019377319
+LCS:    4217 Time: 0.019204086
+LCS:    4217 Time: 0.018473327
+LCS:    4217 Time: 0.018573844
+LCS:    4217 Time: 0.018319782
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=512 Len=8192 Seed=1234 CharCount=8
+LCS:    4217 Time: 0.030055190
+LCS:    4217 Time: 0.023070688
+LCS:    4217 Time: 0.022115670
+LCS:    4217 Time: 0.022383899
+LCS:    4217 Time: 0.022284283
+Skipping 16 8192 1024
+Skipping 16 8192 2048
+Skipping 16 8192 4096
+Skipping 16 8192 8192
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=64 Len=16384 Seed=1234 CharCount=8
+LCS:    8420 Time: 0.069667516
+LCS:    8420 Time: 0.068995367
+LCS:    8420 Time: 0.067611644
+LCS:    8420 Time: 0.067503959
+LCS:    8420 Time: 0.067136730
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=128 Len=16384 Seed=1234 CharCount=8
+LCS:    8420 Time: 0.069694570
+LCS:    8420 Time: 0.068949542
+LCS:    8420 Time: 0.067887354
+LCS:    8420 Time: 0.067720395
+LCS:    8420 Time: 0.067903769
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=256 Len=16384 Seed=1234 CharCount=8
+LCS:    8420 Time: 0.070712196
+LCS:    8420 Time: 0.069354744
+LCS:    8420 Time: 0.067836204
+LCS:    8420 Time: 0.068038021
+LCS:    8420 Time: 0.067249719
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=512 Len=16384 Seed=1234 CharCount=8
+LCS:    8420 Time: 0.076188581
+LCS:    8420 Time: 0.075219008
+LCS:    8420 Time: 0.074452029
+LCS:    8420 Time: 0.074218343
+LCS:    8420 Time: 0.073457065
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=1024 Len=16384 Seed=1234 CharCount=8
+LCS:    8420 Time: 0.114550608
+LCS:    8420 Time: 0.089084497
+LCS:    8420 Time: 0.087569355
+LCS:    8420 Time: 0.090152624
+LCS:    8420 Time: 0.092112406
+Skipping 16 16384 2048
+Skipping 16 16384 4096
+Skipping 16 16384 8192
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=64 Len=32768 Seed=1234 CharCount=8
+LCS:   16832 Time: 0.285544385
+LCS:   16832 Time: 0.287504230
+LCS:   16832 Time: 0.292213135
+LCS:   16832 Time: 0.288927632
+LCS:   16832 Time: 0.286833329
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=128 Len=32768 Seed=1234 CharCount=8
+LCS:   16832 Time: 0.268268535
+LCS:   16832 Time: 0.267429191
+LCS:   16832 Time: 0.277863489
+LCS:   16832 Time: 0.270760791
+LCS:   16832 Time: 0.268054658
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=256 Len=32768 Seed=1234 CharCount=8
+LCS:   16832 Time: 0.271618757
+LCS:   16832 Time: 0.268795652
+LCS:   16832 Time: 0.288934944
+LCS:   16832 Time: 0.268844002
+LCS:   16832 Time: 0.268179270
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=512 Len=32768 Seed=1234 CharCount=8
+LCS:   16832 Time: 0.282515864
+LCS:   16832 Time: 0.286532431
+LCS:   16832 Time: 0.298693042
+LCS:   16832 Time: 0.285585493
+LCS:   16832 Time: 0.283366786
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=1024 Len=32768 Seed=1234 CharCount=8
+LCS:   16832 Time: 0.309561757
+LCS:   16832 Time: 0.338035413
+LCS:   16832 Time: 0.305925650
+LCS:   16832 Time: 0.287838871
+LCS:   16832 Time: 0.288682607
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=2048 Len=32768 Seed=1234 CharCount=8
+LCS:   16832 Time: 0.715208283
+LCS:   16832 Time: 0.403784332
+LCS:   16832 Time: 0.405266478
+LCS:   16832 Time: 0.461841462
+LCS:   16832 Time: 0.474347146
+Skipping 16 32768 4096
+Skipping 16 32768 8192
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=64 Len=65536 Seed=1234 CharCount=8
+LCS:   33673 Time: 1.167385973
+LCS:   33673 Time: 1.167827222
+LCS:   33673 Time: 1.162630073
+LCS:   33673 Time: 1.172099646
+LCS:   33673 Time: 1.164495479
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=128 Len=65536 Seed=1234 CharCount=8
+LCS:   33673 Time: 1.085951905
+LCS:   33673 Time: 1.080717722
+LCS:   33673 Time: 1.083545593
+LCS:   33673 Time: 1.079036806
+LCS:   33673 Time: 1.081215423
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=256 Len=65536 Seed=1234 CharCount=8
+LCS:   33673 Time: 1.093937248
+LCS:   33673 Time: 1.089827623
+LCS:   33673 Time: 1.102979197
+LCS:   33673 Time: 1.107224906
+LCS:   33673 Time: 1.089208130
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=512 Len=65536 Seed=1234 CharCount=8
+LCS:   33673 Time: 1.167110743
+LCS:   33673 Time: 1.176145458
+LCS:   33673 Time: 1.195211578
+LCS:   33673 Time: 1.149057866
+LCS:   33673 Time: 1.200644731
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=1024 Len=65536 Seed=1234 CharCount=8
+LCS:   33673 Time: 1.174102876
+LCS:   33673 Time: 1.159247394
+LCS:   33673 Time: 1.192742161
+LCS:   33673 Time: 1.117108263
+LCS:   33673 Time: 1.140828552
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=2048 Len=65536 Seed=1234 CharCount=8
+LCS:   33673 Time: 1.506455219
+LCS:   33673 Time: 1.240911713
+LCS:   33673 Time: 1.270356527
+LCS:   33673 Time: 1.256555651
+LCS:   33673 Time: 1.280290624
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+mpirun noticed that process rank 5 with PID 420552 on node node-28 exited on signal 9 (Killed).
+--------------------------------------------------------------------------
+Skipping 16 65536 8192
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=64 Len=131072 Seed=1234 CharCount=8
+LCS:   67423 Time: 4.696974526
+LCS:   67423 Time: 4.691380765
+LCS:   67423 Time: 4.698146185
+LCS:   67423 Time: 4.678016429
+LCS:   67423 Time: 4.678595183
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=128 Len=131072 Seed=1234 CharCount=8
+LCS:   67423 Time: 4.419300873
+LCS:   67423 Time: 4.400275248
+LCS:   67423 Time: 4.393563941
+LCS:   67423 Time: 4.363229923
+LCS:   67423 Time: 4.368449059
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=256 Len=131072 Seed=1234 CharCount=8
+LCS:   67423 Time: 4.452314165
+LCS:   67423 Time: 4.442664216
+LCS:   67423 Time: 4.473542895
+LCS:   67423 Time: 4.449761893
+LCS:   67423 Time: 4.395836164
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=512 Len=131072 Seed=1234 CharCount=8
+LCS:   67423 Time: 4.660978914
+LCS:   67423 Time: 4.638387629
+LCS:   67423 Time: 4.546044018
+LCS:   67423 Time: 4.571157304
+LCS:   67423 Time: 4.532695037
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+Parallel Threads=16 BatchSize=1024 Len=131072 Seed=1234 CharCount=8
+LCS:   67423 Time: 4.572886362
+LCS:   67423 Time: 4.513022639
+LCS:   67423 Time: 4.374195664
+LCS:   67423 Time: 4.375914392
+LCS:   67423 Time: 4.365837749
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+mpirun noticed that process rank 5 with PID 422491 on node node-28 exited on signal 9 (Killed).
+--------------------------------------------------------------------------
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+mpirun noticed that process rank 1 with PID 422661 on node node-28 exited on signal 9 (Killed).
+--------------------------------------------------------------------------
+Binary checksum: d63594ea97b14d74472261e1b4c1266710a4add9
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+mpirun noticed that process rank 1 with PID 422821 on node node-28 exited on signal 9 (Killed).
+--------------------------------------------------------------------------
+slurmstepd-node-28: error: Detected 9 oom_kill events in StepId=176779.batch. Some of the step tasks have been OOM Killed.
